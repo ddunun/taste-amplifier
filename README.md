@@ -1,8 +1,8 @@
 # Taste Amplifier
 
-**生物医学科研中的选题、假说与因果推理**　·　中文 Skill　·　1.6.0-rc.4 试用版
+**生物医学科研中的选题、假说与因果推理**　·　中文 Skill　·　1.6.0-rc.5 试用版
 
-[下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.4/taste-amplifier-1.6.0-rc.4.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
+[下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
 
 组会上，一张图显示瘢痕疙瘩样本里某个基因的平均表达量比普通瘢痕高了一倍。有人提议去找调控这个基因的机制。坐在后排的同学问了一句，**“把同一类细胞放在一起比，差别还在吗？”**
 
@@ -51,7 +51,7 @@ Taste Amplifier 专为**生物医学科研**设计。把它装进支持 Skill �
 
 ### 1. 下载
 
-[精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.4/taste-amplifier-1.6.0-rc.4.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
+[精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
 
 ### 2. 复制到技能目录
 

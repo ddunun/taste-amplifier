@@ -128,7 +128,7 @@ code{overflow-wrap:anywhere}.tag{color:var(--green)}#status{font-size:14px;color
 </article>
 </div>
 </main>
-<footer><span>Taste Amplifier　·　v1.6.0-rc.4　·　2026-12-17</span><span>本页离线可读。打开外部文献或数据链接时会联网。</span></footer>
+<footer><span>Taste Amplifier　·　v1.6.0-rc.5　·　2026-12-17</span><span>本页离线可读。打开外部文献或数据链接时会联网。</span></footer>
 </div>
 <script>
 'use strict'
@@ -167,7 +167,7 @@ function show(scroll){
 window.addEventListener('hashchange',()=>show(true))
 show(Boolean(location.hash))
 function report(){
- const output=['# 基因表达翻倍，变的是哪些细胞？','Taste Amplifier 1.6.0-rc.4 · 生物医学讨论示例 · 模拟数据','以下计算仅用于说明均值的构成。']
+ const output=['# 基因表达翻倍，变的是哪些细胞？','Taste Amplifier 1.6.0-rc.5 · 生物医学讨论示例 · 模拟数据','以下计算仅用于说明均值的构成。']
  for(const s of sections){
    output.push('## '+s.querySelector('.tag').textContent+'　'+s.querySelector('h2').textContent)
    const content=s.cloneNode(true)

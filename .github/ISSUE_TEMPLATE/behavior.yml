@@ -9,7 +9,7 @@ body:
     id: build
     attributes:
       label: "版本和使用的 AI 工具（可选）"
-      placeholder: "例如 1.6.0-rc.4，Codex"
+      placeholder: "例如 1.6.0-rc.5，Codex"
   - type: textarea
     id: context
     attributes:
