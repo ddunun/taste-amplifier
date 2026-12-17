@@ -6,4 +6,5 @@ version: 1.6.0-rc.4
 license: Apache-2.0
 authors:
   - name: Taste Amplifier contributors
-abstract: A standalone zero-dependency agent skill for sparse world-model scientific reasoning, natural conceptual jumps, deferred methodological audit, and hypothesis evaluation.
+repository-code: "https://github.com/ddunun/taste-amplifier"
+abstract: A Chinese-language skill for biomedical research discussions, literature review, causal reasoning, and comparing hypotheses.

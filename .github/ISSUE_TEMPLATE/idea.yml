@@ -1,27 +1,27 @@
 name: "新需求与反例"
-description: "提供新场景、反例或功能建议"
+description: "哪些科研问题还不好用？希望工作台能做什么？"
 title: "[建议] "
 body:
   - type: markdown
     attributes:
-      value: "这是公开讨论。请用合成案例，勿粘贴原文、个人信息、附件、密钥或未发表资料。可改用仓库里的本地反馈表。"
+      value: "这里的内容公开可见。请用虚构例子，不要上传病历、样本编号、截图、密钥或未发表数据。也可以下载仓库里的反馈表，留在自己电脑上。"
   - type: input
     id: build
     attributes:
-      label: "版本和宿主（可选）"
-      placeholder: "例如 1.6.0-rc.4，桌面助手"
+      label: "版本和使用的 AI 工具（可选）"
+      placeholder: "例如 1.6.0-rc.4，Codex"
   - type: textarea
     id: context
     attributes:
       label: "哪个问题没有被很好解决？"
-      description: "用合成材料描述卡住的一步。"
+      description: "请编一个简短的例子，说说卡在哪一步。"
     validations:
       required: true
   - type: textarea
     id: outcome
     attributes:
       label: "如何判断改进有效？"
-      description: "请给一个期望结果，再写一个不该打扰用户的反例。"
+      description: "你希望它怎么做？什么情况下保持原样更好？"
     validations:
       required: true
   - type: checkboxes

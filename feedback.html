@@ -2,26 +2,26 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>科研对话反馈 · Taste Amplifier</title>
+<title>生物医学科研版反馈 · Taste Amplifier</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#163939;font:16px/1.65 "Segoe UI","Microsoft Yahei",sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 60px}header{border-bottom:1px solid #a5bcb6;padding:0 0 13px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:#145653}header strong{letter-spacing:1px}h1{font:700 clamp(26px,4.2vw,36px)/1.4 Georgia,"SimSun",serif;margin:22px 0 9px}p{margin:5px 0;color:#425c5d}section{border:1px solid #cad7d0;background:#fffefa;border-radius:14px;margin:18px 0;padding:22px}h2{font-size:19px;margin:0 0 6px}.r{margin:18px 0 0}label{font-weight:600;display:block}select,textarea,button{font:inherit;border-radius:7px;border:1px solid #8ca6a0;padding:10px;color:inherit;background:white}textarea,select{width:100%;display:block;margin:6px 0;resize:vertical}small{font-size:14px;color:#486261}button{padding:9px 16px;cursor:pointer}button.primary{background:#00695f;border-color:#00695f;color:white}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #c66b2c;outline-offset:2px}#actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}#out{background:#f1f6f2}#status{min-height:1.8em;color:#00695f}.choice{display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:15px}.choice input{width:18px;height:18px;flex:none}button:disabled{opacity:.47;cursor:default}[hidden]{display:none!important}@media(max-width:460px){section{padding:15px}main{padding-top:17px}header{font-size:12px}}
 </style></head>
 <body><main><header><strong>TASTE AMPLIFIER</strong><span>本地反馈 · 1.6.0-rc.4</span></header>
-<h1>这次对话改变了什么？</h1>
-<p>选一项也有用。没有帮助、被打断或不想再用，都值得记录。</p>
-<p>本页不联网、不设账号、不自动保存或提交。请用虚构例子代替真实研究内容。转交渠道可能显示身份。</p>
+<h1>这次讨论顺利吗？</h1>
+<p>想想上一次查文献、看图或准备组会的经历。只填你想说的部分。</p>
+<p>这张表只在本机打开，不会自动保存或发送。请用虚构例子，不要填病例或真实课题资料。</p>
 <form id="form" autocomplete="off">
 <section><h2>回想最近一次使用</h2>
 <div id="fields"></div>
 <div class="r"><label for="memo">想补充的一句话（可选）</label>
-<textarea id="memo" maxlength="360" rows="3" placeholder="我原先打算……现在决定……因为……"></textarea>
+<textarea id="memo" maxlength="360" rows="3" placeholder="例如，我想核对样本数，助手却先讲了机制。"></textarea>
 <small>不填姓名、单位、路径、联系方式、未发表数据或对话原文。</small></div>
 <div id="actions"><button class="primary" type="button" id="preview">预览反馈</button><button type="reset">清空</button></div>
 <p role="status" id="status"></p></section>
 <section hidden id="review"><h2>只会导出下面的文字</h2><textarea id="out" aria-label="预览内容" readonly rows="8"></textarea>
 <label class="choice"><input type="checkbox" id="ok">我已检查没有私人信息，愿意自己保存这份反馈。</label>
 <p><button id="save" disabled type="button" class="primary">保存为 TXT</button></p>
-<small>文件由你保管。若决定分享，请另行通过已约定的方式转交。清空页面不会删除已下载的文件。</small></section>
+<small>保存文件不会通知维护者。需要分享时请自行转交，留意发送渠道可能显示身份。清空页面不会删除已下载的文件。</small></section>
 </form></main>
 <script>
 const el=id=>document.getElementById(id);
@@ -29,9 +29,9 @@ const items=[
 ['当时最想做什么',['找一个新问题','核对数字或证据','想清楚因果关系','比较方案和下一步','练习独立判断','复盘个人选择','安装或开始使用']],
 ['使用时遇到什么',['顺利完成','安装或使用受阻','回答太长','提示太早','问题太多','需要我催才往下走','卡住了却没提示换个视角','没等我选就换了方向','已经选好还被反复询问','没看懂进展','太早挑实验毛病','没提出新想法','没有主动查资料','找不到可用数据','看不懂方法','不知道下一步怎么接','只建议我做事，没说助手能接手什么','我说没数据就被提前收尾','拒绝换视角后仍被反复问','检索等待太久没看到发现','把没说过的结果写成了事实','把一起变化画成了因果','交接漏掉了更正或关键未知','换了问题却没补查也没说明','把数据条数当作独立重复','结论过头','一直不敢判断','未按请求停止','其他']],
 ['对下一步的影响',['发现了遗漏','保留了原决定','改了做法','暂时不做了','没有变化','更加困惑','尚未使用']],
-['关键想法最先来自哪里',['我自己','中性追问后自己想到','获得方向提示后补全','助手先提，我再改造','同伴或其他资料','分不清','没有产生新想法']],
-['接下来是否用过',['还没机会','主动再次使用','按约定回来','有机会但没再用','不打算继续']],
-['上次的思考方法后来怎样了',['没试过','在新任务中自己尝试','又要提示才能尝试','发现上次的方法不适用','说不清']]
+['关键想法最先来自哪里',['我自己','助手追问后我自己想到','听到提示后自己补全','助手先提，我再改造','同伴或其他资料','分不清','没有产生新想法']],
+['后来还用过吗',['还没机会','主动再次使用','按约定回来','有机会但没再用','不打算继续']],
+['换个题目还能自己用上这个方法吗',['没试过','在新任务中自己尝试','又要提示才能尝试','发现上次的方法不适用','说不清']]
 ];
 items.forEach(([q,opts],i)=>{const d=document.createElement('div'),l=document.createElement('label'),s=document.createElement('select');d.className='r';l.textContent=(i+1)+'　'+q+'？';l.htmlFor=s.id='q'+i;s.add(new Option('跳过',''));opts.forEach(o=>s.add(new Option(o,o)));d.append(l,s);el('fields').append(d)});
 function invalidate(){el('review').hidden=true;el('out').value='';el('ok').checked=false;el('save').disabled=true;el('status').textContent=''}

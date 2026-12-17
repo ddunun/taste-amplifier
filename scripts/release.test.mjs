@@ -92,10 +92,15 @@ test('the walkthrough offers work without new data and feedback can identify a m
 })
 
 test('the walkthrough data and worked answers stay outside the runtime skill', () => {
-  const python = text('docs/v1.6/verify_bike.py')
-  assert.match(python, /digest != "[0-9a-f]{64}"/)
-  assert.match(python, /z.open\("hour.csv"\)/)
-  assert.doesNotMatch(body(), /17,379|204\.87|111\.58|hour\.csv|Bike Sharing 275/)
+  const html=text('docs/v1.6/WALKTHROUGH.html')
+  assert.match(html, /GSE163973/)
+  assert.match(html, /COL1A1/)
+  assert.doesNotMatch(body(), /GSE163973|COL1A1|瘢痕疙瘩/)
+  assert.match(html, /function weighted\(p,x\)\{return \(p\*x\+100-p\)\/100\}/)
+  for(const [p,x,total,adjusted] of [[20,6,2,2],[60,6,4,2],[20,16,4,4],[30,11,4,3]]){
+    assert.equal((p*x+100-p)/100,total)
+    assert.equal((20*x+80)/100,adjusted)
+  }
 })
 
 test('exported two-sentence example includes provenance, scope, and unresolved observations', () => {

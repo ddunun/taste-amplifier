@@ -1,27 +1,27 @@
 name: "科研对话反馈"
-description: "报告一次有帮助、过早提示或影响判断的回答"
+description: "哪句话帮了忙，哪句话打断了思路？"
 title: "[对话] "
 body:
   - type: markdown
     attributes:
-      value: "这是公开讨论。请用合成案例，勿粘贴原文、个人信息、附件、密钥或未发表资料。可改用仓库里的本地反馈表。"
+      value: "这里的内容公开可见。请用虚构例子，不要上传病历、样本编号、截图、密钥或未发表数据。也可以下载仓库里的反馈表，留在自己电脑上。"
   - type: input
     id: build
     attributes:
-      label: "版本和宿主（可选）"
-      placeholder: "例如 1.6.0-rc.4，桌面助手"
+      label: "版本和使用的 AI 工具（可选）"
+      placeholder: "例如 1.6.0-rc.4，Codex"
   - type: textarea
     id: context
     attributes:
       label: "当时想做什么？"
-      description: "用虚构场景复述。可以只写一句目标，不贴原对话。"
+      description: "例如，准备组会时，想核对图注里的样本数。"
     validations:
       required: true
   - type: textarea
     id: outcome
     attributes:
       label: "回答改变了什么？"
-      description: "哪一步带来了新想法，或让你不得不催促、补答或提前转去审查？也可以反馈原话被改写、图上多出因果、交接丢失更正或转向后没补查。请用虚构例子。"
+      description: "可以写它查到了什么，或你希望它下一句怎么接。例如，已经更正了供体数，简报里却还是旧数字。"
     validations:
       required: true
   - type: checkboxes
