@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this skill in your research, please cite it."
+title: Taste Amplifier Skill
+type: software
+version: 1.6.0-rc.4
+license: Apache-2.0
+authors:
+  - name: Taste Amplifier contributors
+abstract: A standalone zero-dependency agent skill for sparse world-model scientific reasoning, natural conceptual jumps, deferred methodological audit, and hypothesis evaluation.

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>雨天，谁还会骑车？ · Taste Amplifier 研究示范</title>
+<style>
+:root{--ink:#192f2d;--green:#07594c;--gold:#965221;--muted:#526862;--line:#d3dcd6;--paper:#fafaf7;--ice:#e6f2eb;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p,figure,blockquote,ol{margin:0}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+button,.go,.back{cursor:pointer;font:inherit;line-height:1.45;color:var(--green);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
+button:hover,.back:hover{background:var(--ice)}:focus-visible{outline:3px solid #d39839;outline-offset:3px}
+.shell{max-width:1100px;margin:0 auto;padding:0 38px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font:700 23px/1.1 Georgia;color:var(--green);letter-spacing:-.55px}.brand svg{width:32px;height:32px;flex:none}
+header button{font-size:14px;background:white}
+.intro{display:flex;align-items:center;gap:30px;justify-content:space-between;padding:30px 0}.intro svg{max-width:26%;width:234px;height:auto}
+.eyebrow,.tag{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:1.3px}
+h1{font:700 clamp(30px,4vw,47px)/1.35 var(--serif);letter-spacing:-.4px;margin:7px 0 8px}.muted,footer{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:232px minmax(0,1fr);gap:30px;align-items:start}
+nav{padding:8px 0;position:sticky;top:16px}nav a{display:grid;grid-template-columns:30px 1fr;gap:1px 6px;border-radius:10px;text-decoration:none;color:var(--ink);padding:12px 14px;margin-bottom:5px;align-items:baseline}
+nav a strong{font-size:16px}nav small{grid-column:2;color:var(--muted);font-size:13px}nav b{font:italic 17px Georgia;color:var(--muted)}nav a:hover{background:#eef1ec}
+nav a[aria-current]{background:var(--green);color:white}nav a[aria-current] small,nav a[aria-current] b{color:#d0e5df}
+article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:27px 34px 28px;min-width:0;box-shadow:0 9px 35px #172a2010}
+article[hidden]{display:none}h2{font:700 clamp(22px,2.8vw,28px)/1.45 var(--serif);margin:7px 0 17px}h3{font-size:17px;line-height:1.5;margin-top:21px;margin-bottom:7px}p+p{margin-top:10px}
+blockquote{font-size:16px;padding:10px 16px;border-left:3px solid #b57242;background:#fcf6ee;margin:14px 0 19px}
+.frame{padding:15px 18px;margin:18px 0;background:var(--ice);border-radius:9px}.frame strong{color:var(--green)}
+details{border:1px solid var(--line);padding:9px 14px;border-radius:9px;margin:15px 0;font-size:14px}
+summary{cursor:pointer;color:var(--green);font-weight:600}details[open] summary{margin-bottom:10px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;margin:12px 0;line-height:1.6}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--green);background:#f1f5f1}td:first-child{font-weight:600}td:first-child,th:first-child{width:29%}
+figure{padding:10px 0;font-size:14px}figure div{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:8px;padding:4px 0}figure i{border-radius:2px 5px 5px 2px;background:#307668;height:17px}figure b{text-align:right;font-variant-numeric:tabular-nums}figure div:nth-child(4) i{background:#b56a37}figcaption{font-size:14px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin-top:21px;padding-top:16px;font-size:15px}.foot b{color:var(--green)}
+.guide{margin-top:20px;border-top:1px solid var(--line);padding-top:2px}.guide h3{font-size:20px;font-family:var(--serif);color:var(--green)}
+.guide blockquote{margin-bottom:14px}.guide .steps{font-weight:600;color:var(--green);background:var(--ice);border-radius:8px;padding:10px 14px;font-size:15px}
+.picks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.picks>*{flex:1 1 auto;font-size:15px}
+.picks .go,.picks button{background:white;color:var(--green);border-color:#6d9789}.picks .go:hover,.picks button:hover{background:var(--ice)}
+.picks button[aria-pressed=true]{background:var(--green);color:white}#reply:not(:empty){margin-top:14px;border-left:3px solid var(--green);padding:4px 0 4px 13px}
+.move{margin-top:19px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}.move .go{margin-left:auto}
+.go{background:var(--green);color:white;border-color:var(--green)}.go:hover{background:#103f38}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin:30px 0 20px;padding-top:16px;font-size:13px}
+code{overflow-wrap:anywhere}.tag{color:var(--green)}#status{font-size:14px;color:var(--green);text-align:right}#status:not(:empty){padding-top:7px}article:focus{outline:none}.col{min-width:0}
+@media(max-width:810px){.shell{padding:0 19px}.grid{grid-template-columns:1fr;gap:14px}nav{position:static;display:flex;gap:5px;flex-wrap:wrap;padding:0}nav a{display:inline-flex;margin:0;padding:8px 10px;border:1px solid var(--line);gap:6px}nav a strong{font-size:14px}nav small{display:none}nav b{font-size:14px}.intro{padding:20px 0 16px}article{padding:19px 20px}}
+@media(max-width:540px){.brand{font-size:18px;gap:5px}.brand svg{width:24px}.shell{padding:0 12px}header{padding:14px 0;gap:5px}header button{font-size:12px;padding:8px 7px}.intro svg{display:none}h1{font-size:28px}.intro p{font-size:13px}.grid{gap:12px}article{padding:16px}nav a{padding:6px 8px}nav a strong{font-size:13px}td,th{font-size:13px;padding:9px 4px}.move a,.move button{font-size:14px;padding:9px 10px}.move{gap:6px}.foot{font-size:14px}}
+@media print{.guide,.move,nav,header button,#status,.intro svg{display:none}.shell{max-width:none;padding:0}.grid{display:block}article[hidden],article{display:block!important;padding:14px 0;box-shadow:none;border:none;break-before:page}article:first-child{break-before:auto}details>*{display:block!important}a{color:#134940}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25L15 15L25 7M15 15L26 25" stroke="#07594c" fill="none" stroke-width="2.2"/><g fill="#07594c"><circle cx="5" cy="25" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="26" cy="25" r="4"/></g><circle cx="25" cy="7" r="4" fill="#b57242"/></svg>Taste Amplifier</div><button type="button" id="download">导出示范报告 ↓</button></header>
+<div role="status" id="status"></div>
+<div class="intro">
+<div><div class="eyebrow">研究对话示范　 /　 01　城市出行</div>
+<h1>雨天，谁还会骑车？</h1>
+<p class="muted">模拟提问，真实公开资料。沿着五步看一个猜想如何被资料改变。第 2 步末尾可以试选方向。</p></div>
+<svg viewBox="0 0 248 113" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M7 102H239" stroke="#93aaa1"/><g stroke="#86b4ae" stroke-width="2"><path d="M36 20l-6 10M58 9l-6 10M81 9l-6 10M107 18l-6 10M130 7l-6 10M157 13l-6 10M179 6l-6 10M191 20l-6 10M205 37l-6 10M224 18l-6 10M24 48l-6 10"/></g><g stroke="#184d43" stroke-width="3.2"><circle cx="73" cy="75" r="26"/><circle cx="168" cy="75" r="26"/><path d="M73 75l27-36 15 36H73l27-36h54l-39 36-20-48m-10 0h19M168 75l-21-53h19l-4 7"/></g><g fill="#a15b2b"><circle cx="73" cy="75" r="3.5"/><circle cx="168" cy="75" r="3.5"/><circle cx="115" cy="75" r="6"/></g><path d="M115 75l7 10h8" stroke="#a15b2b" stroke-width="2.5"/></svg>
+</div>
+<main class="grid">
+<nav aria-label="研究路线">
+<a href="#s1"><b>01</b><strong>定问题</strong><small>第一性原理</small></a>
+<a href="#s2"><b>02</b><strong>查资料，画模型</strong><small>原始文献与数据复算</small></a>
+<a href="#s3"><b>03</b><strong>推演与 Jump</strong><small>因果干预与结构映射</small></a>
+<a href="#s4"><b>04</b><strong>挑关键比较</strong><small>竞争假说与判据</small></a>
+<a href="#s5"><b>05</b><strong>更新与交接</strong><small>收束、导出与重启</small></a>
+</nav>
+<div class="col">
+<article id="s1" tabindex="-1">
+<div class="tag">第 1 / 5 步　·　第一性原理</div>
+<h2>租出去多少辆，等于有多少人想骑吗？</h2>
+<blockquote>“我想知道华盛顿特区下雨时，是不是想骑共享单车的人变少了。先给我看背景，我想自己猜。”</blockquote>
+<p>你抓住了一个值得拆开的词，<strong>“想”</strong>。出行记录能告诉我们发生了多少趟骑行。一个人可以骑好几趟，也有人想骑却没留下任何记录。</p>
+<div class="frame"><strong>先把问题摆清楚</strong><p>可以观察　天气和租车订单</p><p>真正关心　当时有骑行意愿的人数</p><p>暂时留白　从意愿到订单，中间发生了什么？</p></div>
+<details><summary>这一步用到了什么理论？</summary><p>先从记录究竟测到了什么出发，再区分观察、主动改变和回到当时这三种问题。这里借用 <a href="https://arxiv.org/pdf/1801.04016#page=2">Pearl（2018）的因果之梯</a>。五步流程是本工具的组织方式。</p></details>
+<p class="foot"><b>接下来</b>　问题已经定在“想骑的人有没有变少”。我会同时核对论文和公开数据，看看哪些研究直接问过人的意愿，哪些只数了订单。猜想留给你。</p>
+<div class="move"><a class="go" href="#s2">看文献和原表 →</a></div>
+</article>
+<article id="s2" tabindex="-1">
+<div class="tag">第 2 / 5 步　·　文献追溯与原表复算</div>
+<h2>研究测到了出行次数，意愿仍是空白</h2>
+<p>先看两篇同一城市的研究，再把数据打开。要弄清“多少人想骑”，关键在每张表里<strong>一行代表什么</strong>。</p>
+<table><thead><tr><th>建议阅读</th><th>读到了什么</th></tr></thead><tbody>
+<tr><td><a href="https://ideas.repec.org/a/kap/transp/v41y2014i6p1205-1225.html">Gebhart 与 Noland，2014</a></td><td>摘要末段报告，降雨时使用减少、行程变短。靠近地铁的站点和其他站点有差异。这次核到摘要。</td></tr>
+<tr><td><a href="https://geog.umd.edu/sites/geog.umd.edu/files/pubs/1-s2.0-S0965856419311553-main_0.pdf#page=7">Younes 等，2020</a></td><td>先读原文表 3 第 2、3 列。前一小时降水量与会员、临时用户的每小时行程数都呈负关联。两列系数不同，不能仅凭此断言两类人存在显著差异。</td></tr>
+<tr><td><a href="https://richardbean.id.au/papers/Bike_Sharing_accepted.pdf#page=1">Bean 等，2021</a></td><td>40 座城市的对照。作者稿摘要指出，工作日尤其要看时段。这提醒我们先别把所有时段混在一起解释。</td></tr>
+</tbody></table>
+<h3>打开公开数据，核对天气分组</h3>
+<p>用 <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">UCI Bike Sharing 275</a> 的 2011–2012 年 <code>hour.csv</code>，按天气编码分组，对每条小时记录的租车次数 <code>cnt</code> 求平均。</p>
+<figure aria-label="按天气类别分组的每条已记录小时平均租车次数">
+<figcaption>小时均值 · 单位为次，未经调整</figcaption>
+<div><span>晴或少云</span><i style="width:100%"></i><b>204.87</b></div>
+<div><span>雾或多云</span><i style="width:85.5%"></i><b>175.17</b></div>
+<div><span>小雨或雪</span><i style="width:54.46%"></i><b>111.58</b></div>
+<div><span>强降水等</span><i style="width:36.28%"></i><b>74.33</b></div>
+</figure>
+<p><strong>这张图不能直接回答“下雨”的问题。</strong> 第三类把小雨、小雪等合在一起，第四类只有 3 行。小时均值也没有按季节和时段调平。每行是一个小时的汇总，行数不能当成独立骑行者人数。</p>
+<details><summary>查看样本数、口径和目录差异</summary>
+<p>编码 1 至 4 分别有 11,413、4,544、1,419、3 行。类别名为简写。按日期和小时核重，在文件中得到 17,379 个不同的小时键。UCI 网页实例数写作 17,389，口径差异未查明，以本次实际文件为准。两年按每天 24 小时算比文件多 165 个时段，未将空缺补成零。</p>
+<p><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">UCI 原始压缩包</a> · <a href="https://doi.org/10.24432/C5W894">Fanaee-T（2013）</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本页重新分组、计算及简写分类名。上述均值来自原表，并非论文回归结果。</p>
+</details>
+<div class="frame"><strong>世界模型初稿</strong><p>降水与记录到的骑行次数有关。骑行意愿和次数之间先留一个问号。若你想先猜，现在可以停在这里。</p></div>
+<p class="foot"><b>已完成首轮背景扫描和小时表复算。</b> 数据能描述租车频次，不能数出没有成行的人。你可以先自己想。</p>
+<aside class="guide" aria-labelledby="guide-title">
+<h3 id="guide-title">换个角度，还是沿原问题？</h3>
+<blockquote>“我自己想了一圈，还是在猜大家想不想骑，感觉又绕回来了。”</blockquote>
+<p>我们一直用同一张订单表猜人的意愿。要不要试一次<strong>思维 Jump</strong>，看看换个视角能多问出什么？</p>
+<p class="steps">保留订单减少的现象 → 借一个别的领域的关系 → 回到骑车，找能区分解释的新记录。</p>
+<p><b>沿原路也能继续。</b> 我可以把这张表能算的量和你想知道的量并排放好，找出缺的那条记录。你也可以先自己想。</p>
+<div class="picks">
+<a class="go" href="#s3">好，试一次 Jump →</a>
+<button id="stay" type="button" aria-pressed="false" aria-controls="reply">沿原问题走</button>
+<button id="pause" type="button" aria-pressed="false" aria-controls="reply">我想自己猜</button>
+</div>
+<div id="reply" role="status" aria-live="polite" aria-atomic="true"></div>
+</aside>
+<div class="move"><a class="back" href="#s1">← 上一步</a><span class="muted">示范报告展示选择 Jump 的完整路径。</span></div>
+</article>
+<article id="s3" tabindex="-1">
+<div class="tag">第 3 / 5 步　·　增量检索与结构映射</div>
+<h2>如果有人到了站点，却没借到车呢？</h2>
+<blockquote>“好，试试。我想到一种可能。想骑的人也许没变，只是有的站没有车。看看别的领域有什么启发。”</blockquote>
+<p>你给前一张图补上了<strong>“有没有机会租到”</strong>这一环。新的问题是，当服务受限时，记录会漏掉谁？</p>
+<h3>新补到的两条线索</h3>
+<p><b>本领域。</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8211247/">Liu 与 Pelechrinis（2021）</a>在摘要和引言里区分可见行程与未满足的需求，并结合站点可用性估计后者。它提供了一种思路，不能证明这座城市的这次差异由缺车造成。</p>
+<p><b>跨领域。</b> <a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Musalem-et-al-%28MS-2010%29.pdf#page=1">Musalem 等（2010）</a>在零售研究中结合销售记录和部分库存信息研究缺货时的选择。借用 <a href="https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf#page=1">Gentner 的结构映射</a>，把顾客、货架和结账单分别对应到骑车人、车站和行程记录。</p>
+<div class="frame"><strong>这次 Jump 改了图</strong><p>原问题　下雨时想骑车的人会变少吗？</p><p>新问题　同样有租车意愿时，站点可用性会让哪些行程消失或转移到邻站？</p><p>类比边界　骑行者可以换站，车也可能刚好被归还。一座站的空缺不能直接换算成全城损失的骑行数。</p></div>
+<h3>Pearl 因果之梯 · AI 补充的干预推演</h3>
+<p>假想同样的雨、同样的时段，只改变站点是否有可借车辆。如果有人因空站放弃出行，补上这一处空缺可能增加成行次数。若他们本来会去邻站，本站增加的订单可能只是从别处移来。这是模型预测，尚未实测。</p>
+<p class="foot"><b>接下来</b>　对照过零售缺货后，仍缺同一时段的车辆库存。没有新数据也能先往下走。我可以把“想骑的人少”和“有人想骑却没车”各自会留下的记录并排画出来，找出最值得核对的一项。</p>
+<div class="move"><a class="back" href="#s2">← 上一步</a><a class="go" href="#s4">查看关键比较 →</a></div>
+</article>
+<article id="s4" tabindex="-1">
+<div class="tag">第 4 / 5 步　·　竞争假说与数据适配</div>
+<h2>本站多了几趟，整片街区也多了吗？</h2>
+<p>先核对新增前提。我们需要知道<strong>某个站在某个时刻还有没有车可借</strong>。原来的全市小时表没有这列。</p>
+<table><thead><tr><th>补查的来源</th><th>它能把判断推到哪里</th></tr></thead><tbody>
+<tr><td><a href="https://capitalbikeshare.com/system-data">官方行程历史</a></td><td>按月提供记录，文档列出起止时间和站点等。可汇总本站和附近站点的已记录骑行。运营方说明会排除部分行程，例如短于 60 秒的行程。</td></tr>
+<tr><td><a href="https://gbfs.org/documentation/reference/">站点状态字段</a></td><td>查 GBFS 第 3 版的 <code>station_status.json</code>。需结合 <code>is_renting</code> 和 <code>num_vehicles_available</code> 理解可借数量。实际来源须先核对版本。</td></tr>
+<tr><td><a href="https://gbfs.org/documentation/faq/">时间范围</a></td><td>GBFS 面向实时状态。今天的接口无法直接还原 2011–2012 年的库存。这轮没有核实可与该小时表匹配的历史快照。</td></tr>
+</tbody></table>
+<h3>如果将来有匹配的记录</h3>
+<p>先看同一时段、不同供给状态下，本站与邻站合计的骑行次数。若本站增加而邻站相应减少，值得进一步查换站。若合计也增加，就多了一条追查未满足需求的线索。供给本身也受骑行量影响，这两种图景都不足以单独确认因果。</p>
+<div class="frame"><strong>已选比较，暂未执行</strong><p>现在可以停。决定性缺口是同期记录。即使补上库存，仍未直接观测每个人的意愿。若研究目标坚持问“想骑的人数”，还需要适合度量意愿的材料。</p></div>
+<p class="foot"><b>接下来</b>　这一步找到了缺口。我可以先把两条预测和需要补的记录收进报告。日后拿到站点库存，就能从对照预测开始。</p>
+<div class="move"><a class="back" href="#s3">← 上一步</a><a class="go" href="#s5">收束这一轮 →</a></div>
+</article>
+<article id="s5" tabindex="-1">
+<div class="tag">第 5 / 5 步　·　模型更新与交接</div>
+<h2>这轮先收在“谁被记录下来”</h2>
+<blockquote>“我目前就到这里。下一次有新数据，能接着这张图走吗？”</blockquote>
+<p>可以。你提出的“想骑却没借到”让问题向前走了一步。我们现在能指出，<strong>从想骑到被记录，至少隔着可借车和实际成行两个环节。</strong></p>
+<div class="frame"><strong>本轮带走的模型</strong><p>天气与租车记录存在关联。人的意愿、车辆能否借到、是否转去邻站、行程能否进入记录都可能影响这个数。各自贡献仍未知。</p></div>
+<h3>已经做完</h3>
+<p>核对同城研究与跨城市参照，复算 17,379 条小时记录，沿新问题补查未满足需求、零售缺货和站点状态资料。没有将雨雪合并编码当成单独的雨量。</p>
+<div class="frame"><strong>两句接力卡</strong><p id="relayText">在这组模拟提问中，UCI 2011–2012 年小时表的 17,379 条记录显示不同天气组的平均租车次数不同，记录单位是小时，不能据此数出想骑的人。示例研究者提出“想骑却没借到”，同期站点库存尚未核实，个人意愿未直接观测，缺车与意愿变化各起多大作用仍待判断。</p><button type="button" id="relay">下载两句示范卡 ↓</button></div>
+<h3>下次从哪儿接</h3>
+<p>先核对新材料里的站点、日期、时区与状态字段。若能匹配同一时期的行程和库存，就从本站与邻站的比较继续。若只有新的意愿调查，就先核对调查问的是什么、覆盖了哪些人。</p>
+<p class="foot"><b>本轮整理完毕，预测待验证。</b> 下载的 Markdown 包含五步摘要和所用链接。可带到下一次对话，页面不会保存你的研究资料。</p>
+<div class="move"><a class="back" href="#s4">← 上一步</a><button type="button" class="go" id="save">下载示范报告 ↓</button></div>
+</article>
+</div>
+</main>
+<footer><span>Taste Amplifier　·　v1.6.0-rc.4　·　2026-12-17</span><span>本页离线可读。打开外部文献或数据链接时会联网。</span></footer>
+</div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const sections=Array.from(document.querySelectorAll('article'))
+const nav=Array.from(document.querySelectorAll('nav a'))
+const sources=Array.from(document.querySelectorAll('article a[href^="https://"]'))
+sources.forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
+const answers={
+ stay:'好，先看原表。一行是一个小时的租车总次数。即使把同季节、同时段的记录放在一起比，得到的也只是次数差。想知道有多少人想骑，仍需要能记录意愿的材料。',
+ pause:'好，先停在这里。你关心的是想骑车的人数，手上的表记录了租车次数。中间的问号留给你。'
+}
+function choose(id){
+ for(const key of Object.keys(answers))$(key).setAttribute('aria-pressed',String(id===key))
+ $('reply').textContent=answers[id]||''
+}
+for(const id of Object.keys(answers))$(id).addEventListener('click',()=>choose(id))
+function show(scroll){
+ const page=sections.find(el=>'#'+el.id===location.hash)||sections[0]
+ if(page.id!=='s2')choose(null)
+ for(const el of sections)el.hidden=el!==page
+ for(const a of nav){if(a.hash==='#'+page.id)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')}
+ if(scroll){page.focus({preventScroll:true});document.querySelector('main').scrollIntoView({block:'start',behavior:'instant'})}
+}
+window.addEventListener('hashchange',()=>show(true))
+show(Boolean(location.hash))
+function report(){
+ const output=['# 雨天，谁还会骑车？','Taste Amplifier 1.6.0-rc.4 · 2026-12-17 · 示例对话与真实公开资料 · 选择思维 Jump 的示范路径','本轮已整理，缺车与意愿变化仍待区分。']
+ for(const s of sections){
+   output.push('## '+s.querySelector('.tag').textContent+'　'+s.querySelector('h2').textContent)
+   const content=s.cloneNode(true)
+   content.querySelectorAll('a[href^="https://"]').forEach(a=>{a.textContent='['+a.textContent+']('+a.href+')'})
+   for(const el of content.querySelectorAll('blockquote,h3,p,table,figure,details>summary,.frame>strong')){
+     if(el.closest('.move, .guide'))continue
+     if(el.tagName==='TABLE'){for(const row of el.querySelectorAll('tbody tr'))output.push('- '+Array.from(row.cells,c=>c.textContent).join('　'));continue}
+     if(el.tagName==='FIGURE'){output.push(el.querySelector('figcaption').textContent);for(const row of el.querySelectorAll('div'))output.push('- '+row.querySelector('span').textContent+'　'+row.querySelector('b').textContent);continue}
+     if(el.classList.contains('foot'))continue
+     const leader=el.tagName==='H3'||el.tagName==='SUMMARY'||el.matches('.frame>strong')?'### ':el.tagName==='BLOCKQUOTE'?'> ':''
+     output.push(leader+el.textContent.trim())
+   }
+ }
+ output.push('## 续接提示','请先核对新增材料的来源、记录单位和时间，再对照上面的预期。保留原始记录，不事后改写这轮判断。')
+ return output.join('\n\n')+'\n'
+}
+function saveMarkdown(text,filename,label){
+ const href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}))
+ const a=document.createElement('a');a.download=filename;a.href=href;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(href),2000)
+ $('status').textContent='已请求浏览器保存'+label+'。'
+}
+function download(){saveMarkdown(report(),'taste-city-bikes.md','本地示范报告')}
+$('relay').addEventListener('click',()=>saveMarkdown($('relayText').textContent.trim()+'\n','taste-city-bikes-relay.md','两句示范卡'))
+$('save').addEventListener('click',download)
+$('download').addEventListener('click',download)
+</script>
+</body></html>

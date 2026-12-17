@@ -1,0 +1,12 @@
+{
+  "name": "taste-amplifier-skill",
+  "version": "1.6.0-rc.4",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "verify:skill": "node scripts/verify-agent-skill.mjs",
+    "test:skill": "node --test scripts/verify-agent-skill.test.mjs scripts/sync-agent-skill.test.mjs scripts/release.test.mjs",
+    "sync:skill": "node scripts/sync-agent-skill.mjs",
+    "sync:skill:dry": "node scripts/sync-agent-skill.mjs --dry-run"
+  }
+}

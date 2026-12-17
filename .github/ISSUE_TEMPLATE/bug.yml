@@ -1,0 +1,33 @@
+name: "安装或运行异常"
+description: "报告安装、校验或宿主加载问题"
+title: "[异常] "
+body:
+  - type: markdown
+    attributes:
+      value: "这是公开讨论。请用合成案例，勿粘贴原文、个人信息、附件、密钥或未发表资料。可改用仓库里的本地反馈表。"
+  - type: input
+    id: build
+    attributes:
+      label: "版本和宿主（可选）"
+      placeholder: "例如 1.6.0-rc.4，桌面助手"
+  - type: textarea
+    id: context
+    attributes:
+      label: "复现步骤"
+      description: "用空项目描述最少步骤和运行环境。无需贴用户名、路径、日志或截图。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "预期和实际结果"
+      description: "只写不含隐私的差异。涉及凭据、访问控制或敏感数据的细节请勿公开提交。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: "公开前确认"
+      options:
+        - label: "我理解 Issue 与账号关联，已检查内容适合公开。"
+          required: true
