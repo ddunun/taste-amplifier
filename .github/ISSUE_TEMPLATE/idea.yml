@@ -14,7 +14,7 @@ body:
     id: context
     attributes:
       label: "哪个问题没有被很好解决？"
-      description: "请编一个简短的例子，说说卡在哪一步。"
+      description: "可以说明研究领域，用虚构的例子说说哪一步不适合你的课题。"
     validations:
       required: true
   - type: textarea
