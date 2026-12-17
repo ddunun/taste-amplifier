@@ -52,7 +52,7 @@ Taste Amplifier 主要面向**生物医学科研**，也欢迎其他领域的研
 ## 安装与第一次对话
 
 ### 1. 下载
-
+直接复制项目地址给你的Agent，让他自己安装😀。或者
 [精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
 
 ### 2. 复制到技能目录
