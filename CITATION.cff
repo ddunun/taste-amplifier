@@ -7,4 +7,4 @@ license: Apache-2.0
 authors:
   - name: Taste Amplifier contributors
 repository-code: "https://github.com/ddunun/taste-amplifier"
-abstract: A Chinese-language skill for biomedical research discussions, literature review, causal reasoning, and comparing hypotheses.
+abstract: A Chinese-language skill for literature review, causal reasoning, and hypothesis comparison, designed for biomedical research and open to trials in other fields.

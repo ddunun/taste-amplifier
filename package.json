@@ -1,6 +1,8 @@
 {
   "name": "taste-amplifier-skill",
   "version": "1.6.0-rc.5",
+  "description": "Research discussions and hypothesis comparison, with a focus on biomedicine.",
+  "repository": "https://github.com/ddunun/taste-amplifier",
   "license": "Apache-2.0",
   "private": true,
   "scripts": {
