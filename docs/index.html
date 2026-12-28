@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Taste Amplifier · 生物医学科研中的选题、假说与因果推理</title>
+<style>
+:root{--ink:#192f2d;--green:#07594c;--gold:#965221;--muted:#526862;--line:#d3dcd6;--paper:#fafaf7;--ice:#e6f2eb;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+main{width:100%;max-width:680px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 38px;box-shadow:0 9px 35px #172a2010}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px/1.1 Georgia;color:var(--green);letter-spacing:-.4px;margin-bottom:22px}
+.brand svg{width:28px;height:28px;flex:none}
+.eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:1.2px}
+h1{font:700 clamp(26px,4vw,36px)/1.35 var(--serif);letter-spacing:-.3px;margin:8px 0 12px}
+p{margin:0 0 14px;color:var(--ink)}
+.muted{color:var(--muted);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:9px;border:1px solid var(--line);color:var(--green);background:#fff}
+a.btn:hover{background:var(--ice)}
+a.primary{background:var(--green);border-color:var(--green);color:#fff}
+a.primary:hover{background:#103f38}
+a:focus-visible{outline:3px solid #d39839;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+nav a{color:var(--green);text-underline-offset:3px}
+@media(max-width:520px){main{padding:24px 20px}.actions a.btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25L15 15L25 7M15 15L26 25" stroke="#07594c" fill="none" stroke-width="2.2"/><g fill="#07594c"><circle cx="5" cy="25" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="26" cy="25" r="4"/></g><circle cx="25" cy="7" r="4" fill="#b57242"/></svg>
+    Taste Amplifier
+  </div>
+  <div class="eyebrow">中文 Skill　·　1.6.0-rc.5 试用版</div>
+  <h1>基因表达翻倍，变的是哪些细胞？</h1>
+  <p>面向生物医学科研（也欢迎其他领域试用）的选题、假说比较与定性因果推理 Skill。先用一个虚构的瘢痕成纤维细胞示例，走完从读图、查文献、调整比例试算到导出组会接力卡的五步流程。</p>
+  <div class="actions">
+    <a class="btn primary" href="./v1.6/WALKTHROUGH.html">打开五步互动示范 →</a>
+    <a class="btn" href="https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip">下载精简安装包</a>
+  </div>
+  <p class="muted">示范页可离线打开，不上传任何数据；例题数值为模拟值，实际文献与数据集链接将在点击后联网打开。</p>
+  <nav aria-label="相关链接">
+    <a href="https://github.com/ddunun/taste-amplifier">GitHub 仓库与安装说明</a>
+    <a href="https://github.com/ddunun/taste-amplifier/blob/main/docs/pilot/RELAY.md">课题记录模板</a>
+    <a href="https://github.com/ddunun/taste-amplifier/issues/new/choose">反馈与建议</a>
+  </nav>
+</main>
+</body>
+</html>

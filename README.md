@@ -51,11 +51,19 @@ Taste Amplifier 主要面向**生物医学科研**，也欢迎其他领域的研
 
 ## 安装与第一次对话
 
-### 1. 下载
-直接复制项目地址给你的Agent，让他自己安装😀。或者
-[精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
+### 1. 一键安装（推荐）
 
-### 2. 复制到技能目录
+如果你的工具支持 `npx`（需 Node.js），可以在终端运行：
+
+```sh
+npx skills add ddunun/taste-amplifier -g
+```
+
+默认按工具目录安装（在 Codex 等通用环境中会放入 `~/.agents/skills/taste-amplifier`）。只在当前项目内试用时去掉 `-g`。也可以把项目地址 `https://github.com/ddunun/taste-amplifier` 直接发给你的 Agent，让它按上述结构安装。
+
+### 2. 手动下载与复制
+
+[精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
 
 以 [Codex 的个人技能目录](https://developers.openai.com/codex/skills/) 为例。
 
