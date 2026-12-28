@@ -2,7 +2,7 @@
 
 **生物医学科研中的选题、假说与因果推理**　·　中文 Skill　·　1.6.0-rc.5 试用版
 
-[下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
+[在线试玩](https://ddunun.github.io/taste-amplifier/v1.6/WALKTHROUGH.html) · [下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
 
 组会上，一张图显示瘢痕疙瘩样本里某个基因的平均表达量比普通瘢痕高了一倍。有人提议去找调控这个基因的机制。坐在后排的同学问了一句，**“把同一类细胞放在一起比，差别还在吗？”**
 
@@ -45,7 +45,7 @@ Taste Amplifier 主要面向**生物医学科研**，也欢迎其他领域的研
 
 从“什么调高了这个基因的表达”转到“哪些细胞进入了这个平均数”，就是本项目所说的 **Jump**。有时，换个问题比再列十个候选机制更有用。助手会提出这个选择，是否转向由你决定。
 
-**想动手算一次？** [下载完整项目](https://github.com/ddunun/taste-amplifier/archive/refs/heads/main.zip)，解压后用浏览器打开 [docs/v1.6/WALKTHROUGH.html](docs/v1.6/WALKTHROUGH.html)。你可以自己调细胞比例，查看均值怎样变化，最后导出一页讨论记录。网页能离线使用，GitHub 上点开 HTML 只会看到源码。
+**想动手算一次？** 直接[在线打开五步互动示范](https://ddunun.github.io/taste-amplifier/v1.6/WALKTHROUGH.html)（也可[离线下载完整项目](https://github.com/ddunun/taste-amplifier/archive/refs/heads/main.zip)，解压后用浏览器打开 [docs/v1.6/WALKTHROUGH.html](docs/v1.6/WALKTHROUGH.html)）。你可以自己调细胞比例，查看均值怎样变化，最后导出一页讨论记录。网页离线可用，GitHub 上直接点开 HTML 只会看到源码。
 
 <a id="start"></a>
 
@@ -172,7 +172,7 @@ npx skills add ddunun/taste-amplifier -g
 
 ## 反馈与参与
 
-如果某次讨论让你改变了选题，或者助手在你还想自己思考时说得太多，欢迎用一个虚构例子[写在 Issues 里](https://github.com/ddunun/taste-amplifier/issues/new/choose)。也可以下载[本地反馈表](feedback.html)，自己留一份，不会自动提交。[反馈说明](FEEDBACK.md)
+如果某次讨论让你改变了选题，或者助手在你还想自己思考时说得太多，欢迎用一个虚构例子在 [Discussions](https://github.com/ddunun/taste-amplifier/discussions) 交流或[写在 Issues 里](https://github.com/ddunun/taste-amplifier/issues/new/choose)。也可以下载[本地反馈表](feedback.html)，自己留一份，不会自动提交。[反馈说明](FEEDBACK.md)
 
 <details>
 <summary>维护者如何检查文件</summary>
