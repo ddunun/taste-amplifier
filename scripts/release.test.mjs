@@ -114,3 +114,25 @@ test('exported two-sentence example includes provenance, scope, and unresolved o
   assert.ok(text('docs/pilot/RELAY.md').includes('更正后的说法'))
   for(const reason of ['没说过的结果','一起变化画成了因果','交接漏掉','补查也没说明','数据条数当作独立重复']) assert.ok(text('feedback.html').includes(reason))
 })
+
+test('English walkthrough has five linked stages, strict CSP, exact math, and README.en.md version parity', () => {
+  const { version } = JSON.parse(text('package.json'))
+  assert.ok(text('README.en.md').includes(version), 'README.en.md version')
+  const html = text('docs/en/WALKTHROUGH.html')
+  assert.ok(html.includes(version), 'docs/en/WALKTHROUGH.html version')
+  const ids = [...html.matchAll(/<article id="([^"]+)"/g)].map(m => m[1])
+  assert.deepEqual(ids, ['s1', 's2', 's3', 's4', 's5'])
+  const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1]
+  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids)
+  for (const id of ['save', 'download', 'stay', 'pause']) assert.ok(html.includes('id="' + id + '"'), id)
+  assert.match(html, /default-src 'none'/)
+  assert.match(html, /connect-src 'none'/)
+  assert.match(html, /form-action 'none'/)
+  assert.doesNotMatch(html, /<(?:script|iframe|img|source)\b[^>]*\bsrc\s*=|@import|\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage)\b/i)
+  const relay = html.match(/<p id="relayText">([^<]+)<\/p>/)[1]
+  assert.equal(relay.split('.').filter(s => s.trim()).length, 2)
+  for (const label of ['simulated', 'single fibroblast', 'example researcher', 'not yet verified', 'not directly observed']) {
+    assert.ok(relay.includes(label), label)
+  }
+  assert.match(html, /function weighted\(p,x\)\{return \(p\*x\+100-p\)\/100\}/)
+})

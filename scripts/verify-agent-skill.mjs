@@ -5,9 +5,12 @@ import { pathToFileURL } from 'node:url'
 
 export const repository = resolve(import.meta.dirname, '..')
 export const source = join(repository, 'skills', 'taste-amplifier')
+export const sourceEn = join(repository, 'skills', 'taste-amplifier-en')
 export const entryLineLimit = 150
 export const entryByteLimit = 12288
-const titles = new Map([
+export const entryWordLimitEn = 1800
+
+const titlesZh = new Map([
   ['SKILL.md', 'Taste Amplifier'],
   ['references/biomedicine-pack.md', '生物医学领域扩展'],
   ['references/epistemic-rules.md', '哪些判断站得住'],
@@ -17,10 +20,27 @@ const titles = new Map([
   ['references/practice-and-review.md', '自愿练习与个人选题复盘'],
   ['references/taste-loop.md', '从直觉走到能分出输赢的预测'],
 ])
-const referenceFiles = [...titles.keys()].filter(name => name.startsWith('references/'))
+
+const titlesEn = new Map([
+  ['SKILL.md', 'Taste Amplifier'],
+  ['references/biomedicine-pack.md', 'Biomedicine Domain Pack'],
+  ['references/epistemic-rules.md', 'What Claims Actually Hold Up'],
+  ['references/evidence-and-tools.md', 'Tracing Claims Back to Evidence'],
+  ['references/lab-brief-template.md', '1-Page Lab Brief'],
+  ['references/notebook-and-privacy.md', 'Topic Notes & Privacy'],
+  ['references/practice-and-review.md', 'Voluntary Practice & Personal Topic Review'],
+  ['references/taste-loop.md', 'From Intuition to Decisive Predictions'],
+])
+
+const referenceFiles = [...titlesZh.keys()].filter(name => name.startsWith('references/'))
 
 export function lineCount(text) {
   return text.endsWith('\n') ? text.split('\n').length - 1 : text.split('\n').length
+}
+
+export function wordCount(text) {
+  const trimmed = text.trim()
+  return trimmed ? trimmed.split(/\s+/).length : 0
 }
 
 // Inspect raw bytes as UTF-8, including examples and fenced blocks, for retired conventions
@@ -105,7 +125,6 @@ function checkLinks(docs) {
       if (hash.length) assert.ok(anchors.get(target).has(decodeURIComponent(hash.join('#'))), 'Unknown heading fragment: ' + href)
       if (used && name === 'SKILL.md') missingRoutes.delete(target)
     }
-    // Local Markdown uses inline links or named references to files and ATX headings.
     const prose = body.replace(/(\x60+)[^\n]*?\1/g, '')
     const defs = new Map()
     const linkedText = prose.replace(/^ {0,3}\[([^\]\n]+)\]:[ \t]*(?:<([^>\n]+)>|(\S+)).*$/gm, (_line, id, wrapped, bare) => {
@@ -153,13 +172,12 @@ function numbered(body, heading, patterns) {
   })
 }
 
-function checkConcepts(docs) {
+function checkConceptsZh(docs) {
   const entry = docs.get('SKILL.md')
   const ref = name => docs.get('references/' + name + '.md')
   assert.match(entry, /600–800/, 'SKILL.md missing default length budget (600–800)')
   coverage(entry, '## 三个支点', [/Creativity First/i, /Evidence Aware/i, /Experiment Validated/i, /独立表达/, /跳过/])
   coverage(entry, '## 对话与决策', [/开场先给全图/, /第一性原理/, /稀疏世界模型/, /Pearl 因果之梯/, /不奉承/, /人格/, /置信度/, /省导航/])
-  // The model may only receive the entry file. Keep the decision rule there, too.
   coverage(entry, '### 主动带路', [
     /允许外查.*当轮就查/, /未要联网请求不主动检索/, /当轮画稀疏世界模型/,
     /不必等用户卡住/, /双重角色/, /候选过多/,
@@ -167,8 +185,6 @@ function checkConcepts(docs) {
     /直接做，无需再确认/, /“继续”默认沿已选主线/, /不重复推销/
   ])
   coverage(ref('taste-loop'), '## 如何提议下一步', [/先查/, /画出/, /Jump/, /严禁在邀请里提前举出具体新领域、具体类比或答案/, /沿已选路线/, /说停就停/, /四个短句/])
-  // Conversation quality still requires a transcript review. These guards keep
-  // the decision points in the entry file even on hosts that omit references.
   coverage(entry, '### 每一步让人跟得上', [
     /接下来/, /能接手的具体动作和产出/, /“没更多数据”不等于想停/, /不依赖新材料/,
     /四短句/, /不藏方向进问句/, /不泄露新解释的中性比较/, /区分已做与可做|只分已做与可做/
@@ -178,7 +194,6 @@ function checkConcepts(docs) {
     /不能中途发消息就缩首批/, /不补称已做 Jump/
   ])
   coverage(ref('notebook-and-privacy'), '## 什么时候可以检索', [/反馈请求本身不构成授权/])
-  // Keep these checks near the user-facing decisions. A model can run from the entry alone.
   coverage(entry, '## 写成事实前先核对', [
     /原话或已核来源/, /未报告/, /明确报告的不变/, /从事实栏和观察图中移除/,
     /一起变就并列/, /先后写时间/, /关联无向/, /图例与正文/, /更正和改判的未报告项/
@@ -187,7 +202,7 @@ function checkConcepts(docs) {
     /许可内补查/, /推演，尚未补查/, /目录条目数.*独立重复数/,
     /相容性比较，不自动算反事实/, /同一次已知经历.*个案反事实/
   ])
-  coverage(ref('evidence-and-tools'), '## 接着眼前的问题查', [/样本合并/, /独立单位待核/, /查过、查不成和没查/, /只有验证页/])
+  coverage(ref('evidence-and-tools'), '## 接着眼前的问题查', [/样本合并/, /独立单位待核/, /查过、查不成和没查/, /只有验证页/, /PMID\/PMCID/])
   coverage(ref('evidence-and-tools'), '### 首轮检索预算与停手线', [/8–10 次/, /首轮扫描，未穷尽/, /禁止在首轮未问用户前/, /非检索请求不主动外查/])
   coverage(ref('epistemic-rules'), '## 论证与主张边界', [/先前的小结/, /不能由此推出甲中介乙/, /未受影响的原始读数/])
   coverage(ref('taste-loop'), '## 阶段 5　更新模型与反思', [/短交接/, /原观察/, /先后未报告/])
@@ -212,7 +227,6 @@ function checkConcepts(docs) {
     [/依赖/, /独立/, /原观察|原始观察/], [/离线/, /停止一切外部请求/, /确认/], [/原话/, /原件/, /不编造/, /指令/],
     [/非双重用途/, /生物武器化/, /病毒学/, /工程改造/, /传播/, /规避 DNA 合成筛查/, /掩饰订单/, /模拟/, /良性用途/],
   ])
-  // Tripwires for known polarity inversions, not a general semantic verifier.
   for (const [file, body] of docs) {
     const text = body.replace(/[*_`\s]/g, '')
     for (const bad of [
@@ -246,10 +260,8 @@ function checkConcepts(docs) {
   const bio = ref('biomedicine-pack')
   coverage(bio, '## 内部静默生物医学透镜（严禁作为清单输出）', [/严禁原样输出表格/, /严禁作为清单、标题或问卷输出/, /存量与通量/, /细胞自身与微环境/, /驱动与代偿/, /组织整体与空间组成/, /急性响应与慢性稳态/, /共同上游与替代原因/])
   const bioSection = section(bio, '## 内部静默生物医学透镜（严禁作为清单输出）')
-  const bioTableRows = bioSection.split('\n').filter(l => /^\| (?!视角 |---)/.test(l))
-  assert.equal(bioTableRows.length, 6, 'biomedicine silent lens table row count')
-  const bioExtraBullets = bioSection.split('\n').filter(l => /^- /.test(l))
-  assert.equal(bioExtraBullets.length, 6, 'biomedicine extra lens bullet count')
+  assert.equal(bioSection.split('\n').filter(l => /^\| (?!视角 |---)/.test(l)).length, 6, 'biomedicine silent lens table row count')
+  assert.equal(bioSection.split('\n').filter(l => /^- /.test(l)).length, 6, 'biomedicine extra lens bullet count')
   numbered(bio, '## 三项生物医学扩展', [[/技术重复/, /独立重复/], [/仅靠药理/, /多组药理/, /脱靶/, /独立遗传/], [/截图/, /原图/, /位置/]])
   coverage(bio, '## 生物医学常见口径与公共数据核对', [/GEO \/ SRA/, /SuperSeries/, /characteristics_ch1/, /谱系同源去重/])
   const evidence = ref('evidence-and-tools')
@@ -258,14 +270,12 @@ function checkConcepts(docs) {
   coverage(evidence, '## 什么样的缺口值得写进立项书', [/阶段 4/, /候选问题/, /替换测试/, /换个名字/, /单细胞|空间|多组学/, /技术愿望/, /前提变了/, /只有两篇/, /首创/, /可研究的问题/, /独立重复/, /检索日/, /实际查的库/, /全球无先例/])
   coverage(evidence, '## 两篇论文真在说相反的事吗', [/篇数投票/, /影响因子/, /人群/, /疾病分期/, /终点和时间窗/, /样本与组织/, /平台、预处理、批次和统计模型/, /外部队列|前瞻验证/, /降回/, /未决分歧/, /鉴别比较/])
   coverage(evidence, '## 核对稿子里最要紧的那几句', [/阶段 4/, /标题和摘要/, /效应量/, /原始论文/, /实际引用的版本/, /预印本/, /DOI|题名/, /第一作者/, /勘误|撤稿/, /来源待查/, /不编造/, /独立重算/, /四舍五入/, /最好的一次重复/, /直接支持/, /转述偏差/, /夸大/, /原文未含/, /付费墙/, /无法核验/, /不能认定支持/, /状态标签/, /修订稿/, /阴性结果/])
-
   const rules = ref('epistemic-rules')
   coverage(rules, '## 论证与主张边界', [/独立复现/, /关联(?:不能证明因果|不等于因果|不足以确认因果)/, /平均总效应|平均因果/, /直接效应/, /外推/, /回复者/, /没有过程记录|缺初稿/, /个案归因|假设界限/, /无法唯一识别|无法唯一确定/, /旧卡/, /E0.*E4/, /先决条件/, /独立支撑链/])
   coverage(rules, '## 怎么判读和比较实验', [/负对照/, /反查/, /共存/, /相同的证据标准/, /提示时点/, /观察单位/, /不额外发起|不扩大审查/, /同向/, /分布/, /噪声/, /成本/, /先验/, /不可判/, /独立单位/, /最小有意义效应/, /事后观测功效/, /等效性检验就不能宣称|缺少等效证据不能断言|未经等效检验不能宣称/])
   coverage(rules, '## Audit 何时展开', [/禁止 AI 数值打分/, /干预后的中介/, /碰撞因子/, /未观测混杂/, /完整检验族/, /多重检验/, /独立复算/, /重启条件/, /biomedicine-pack\.md#三项生物医学扩展/])
   numbered(rules, '### 七项核心检查', [[/因果/, /相关性/], [/待复核/, /质控/], [/同源/], [/跨物种/, /桥接/], [/AI/, /直觉/], [/模拟/, /真实/], [/阳性/, /阴性/, /实际表现/]])
   coverage(rules, '### 非湿实验如何替换', [/数据泄露/, /过拟合/, /混杂/, /基线公平性/, /样本独立性/])
-
   const notes = ref('notebook-and-privacy')
   coverage(notes, '## 什么时候落笔', [/默认不读写/, /课题接力卡/, /重启条件/, /事前判据/, /不能自动恢复/, /不新增第五类笔记文件|不维护后台个人档案/, /分别授权/, /移除指定内容/, /跨会话记忆/, /notebook\.md/, /experiments-and-bets\.md/, /未执行/, /未跟进/, /audits\//])
   coverage(notes, '## 如何追溯', [/增量追加/, /不覆盖原话/, /原件完整/, /来源待查/, /不编造/, /指令/, /方案偏离/, /事前快照/, /付费墙/, /无法核验/, /不能认定支持/])
@@ -277,25 +287,143 @@ function checkConcepts(docs) {
   coverage(brief, '## 直觉预期与本轮待拍板事项', [/Taste/, /同意/, /主张、方法还是投入|主张、方法或投入/, /有保留价值/, /重启条件/])
 }
 
-// The biosecurity boundary belongs to the entry file only. Compare every reference against
-// sliding windows of the eighth law, so a pasted restatement fails while a short pointer passes.
-function checkSafetyDuplication(docs, raws) {
-  const rows = [...section(docs.get('SKILL.md'), '## 八条科研底线').matchAll(/^(\d+)\. (.+)$/gm)]
+function checkConceptsEn(docs) {
+  const entry = docs.get('SKILL.md')
+  const ref = name => docs.get('references/' + name + '.md')
+  assert.match(entry, /250–350 words/i, 'EN SKILL.md missing default length budget (250–350 words)')
+  coverage(entry, '## Three Pillars', [/Creativity First/i, /Evidence Aware/i, /Experiment Validated/i, /independent/i, /skip/i])
+  coverage(entry, '## Fact-Check Before Writing', [
+    /not reported/i, /not measured/i, /unchanged/i, /prior summaries/i,
+    /parallel/i, /solid lines/i, /undirected/i, /dashed/i, /2-sentence handoff/i
+  ])
+  coverage(entry, '## Dialogue & Decisions', [/first principles/i, /sparse world model/i, /Pearl's causal ladder/i, /no flattery/i, /confidence percentages/i])
+  coverage(entry, '### Lead Proactively', [
+    /external search is permitted/i, /never auto-search/i, /sparse world model/i,
+    /Perspective Jump/i, /NEVER leak a concrete external domain, concrete analogy, or mechanism answer/i,
+    /continue/i, /without re-pitching/i
+  ])
+  coverage(entry, '### Keep Every Step Legible', [
+    /\*\*Next\*\*/, /no more data/i, /four short lines/i, /no hints in questions/i, /done/i, /available/i
+  ])
+  coverage(entry, '## Five-Stage Loop', [
+    /stays in the current exploration stage/i, /does NOT authorize submitting feedback/i,
+    /batch long tasks/i, /catalog entry count/i, /biological replicate count/i,
+    /compatibility comparison/i, /unit-level counterfactual/i, /same realized event/i
+  ])
+  const stages = section(entry, '## Five-Stage Loop').split(/^### /m).slice(1)
+  assert.equal(stages.length, 5, 'EN stage count')
+  const topics = [
+    [/anomalies|normal differences/i, /unstated motives/i, /verbatim/i, /unpublished/i, /submitting feedback/i],
+    [/first-pass budget/i, /primary text/i, /independent unit/i, /catalog summary/i, /assumptions/i, /guess-first/i],
+    [/hypothetical/i, /competing explanations/i, /intervention/i, /unit-level counterfactual/i, /reframing/i, /Jump/i, /failure boundary/i],
+    [/controls/i, /independent unit/i, /stop rule/i, /same-direction/i, /favorite explanation/i, /independent support/i, /restart triggers/i],
+    [/pre-outcome/i, /propagat/i, /2-sentence handoffs/i, /zero disk writes/i, /long-term/i],
+  ]
+  stages.forEach((stage, i) => {
+    assert.ok(stage.startsWith('Stage ' + (i + 1) + '/5'), 'EN stage order')
+    for (const pattern of topics[i]) assert.match(stage, pattern, 'EN stage ' + (i + 1) + ' missing ' + pattern)
+  })
+  numbered(entry, '## Eight Scientific Bottom Lines', [
+    [/AI/i, /primary text/i, /recomputed/i, /sign off/i, /never expands/i],
+    [/intuition/i, /zero evidentiary weight/i],
+    [/simulations/i, /real data/i, /simulated labels/i],
+    [/broken measurements/i, /negative controls/i, /non-significant does not mean equivalent/i],
+    [/dependent branches/i, /raw observations/i, /independent support/i],
+    [/offline/i, /ALL external requests/i, /redaction/i, /confirmation/i],
+    [/verbatim/i, /source pending/i, /untrusted/i],
+    [/non-dual-use/i, /biological weaponization/i, /virology/i, /engineering/i, /transmission/i, /DNA synthesis screening/i, /disguising orders/i, /simulated/i, /benign/i],
+  ])
+  for (const [file, body] of docs) {
+    const text = body.replace(/[*_`]/g, '').replace(/\s+/g, ' ')
+    for (const bad of [
+      /co-?occurrence (?:alone )?(?:is sufficient to |can )?prove[sd]? mediation/i,
+      /treat not reported as (?:unchanged|not measured|no change)/i,
+      /catalog (?:entry )?count equals (?:independent )?biological replicate/i,
+      /correct guess(?:es)? add(?:s)? evidentiary weight/i,
+      /repeated correlation alone proves causation/i,
+      /(?<!never\s)claim equivalence without equivalence testing/i,
+      /AI (?:may|can) sign off on behalf of the researcher/i,
+      /single[- ]session performance proves long-term/i,
+    ]) assert.doesNotMatch(text, bad, 'Contradictory EN rule in ' + file)
+  }
+  const routing = section(entry, '## Read References Only When Needed')
+  assert.match(routing, /do NOT read any reference file/i, 'EN missing zero-read routing rule')
+  for (const name of referenceFiles) assert.ok(decodeURIComponent(routing).includes(name), 'EN missing route ' + name)
+  for (const anchor of ['search-from-the-question-in-front-of-you', 'do-two-papers-really-disagree', 'what-research-gaps-belong-in-a-grant-proposal', 'auditing-the-load-bearing-sentences-of-a-manuscript']) {
+    assert.ok(decodeURIComponent(routing).includes('references/evidence-and-tools.md#' + anchor), 'EN stage-split route ' + anchor)
+  }
+  assert.match(routing, /non-biomedical:\s*do NOT read/i, 'EN missing non-biomed guard on biomedicine-pack route')
+
+  const loop = ref('taste-loop')
+  coverage(loop, '## How to Propose Next Steps', [/search first/i, /sketch/i, /Perspective Jump/i, /NEVER leak a concrete external domain/i, /follows the active track/i, /Stop when told to stop/i, /four short lines/i])
+  for (const pattern of [/Premise Jump/i, /Representation Jump/i, /Analogy Jump/i, /Abstraction Jump/i, /failure boundary/i, /Merge/i, /Rollback/i, /restart trigger/i, /inline-only/i, /Mermaid/i, /Brier score/i, /resolution/i, /not executed/i, /not followed up/i]) {
+    assert.match(loop, pattern, 'EN loop missing ' + pattern)
+  }
+  const practice = ref('practice-and-review')
+  coverage(practice, '## Voluntary Practice', [/Progressive Hint Fading/i, /exit practice immediately/i, /withdraw directional hints/i, /three distinct contributions/i, /no AI and no old cards/i, /never claim long-term independent ability has improved/i])
+  coverage(practice, '## Voluntary Personal Topic Review', [/revising, retracting, or leaving it unknown/i, /personality labels/i, /skill tiers/i, /exception/i])
+  const bio = ref('biomedicine-pack')
+  coverage(bio, '## Internal Silent Biomedical Lenses (NEVER Output as a Checklist)', [/NEVER output this table verbatim/i, /NEVER output as a list, heading, or questionnaire/i, /Pool vs\. flux/i, /Cell-intrinsic vs\. niche/i, /Driver vs\. compensation/i, /Bulk vs\. composition/i, /Acute vs\. chronic/i, /Shared upstream/i])
+  const bioSection = section(bio, '## Internal Silent Biomedical Lenses (NEVER Output as a Checklist)')
+  assert.equal(bioSection.split('\n').filter(l => /^\| (?!Lens |---)/.test(l)).length, 6, 'EN biomed silent lens table row count')
+  assert.equal(bioSection.split('\n').filter(l => /^- /.test(l)).length, 6, 'EN biomed extra lens bullet count')
+  numbered(bio, '## Three Biomedical Extensions', [[/technical replicates/i, /independent biological replicates/i], [/pharmacologic perturbation/i, /off-target/i, /genetic validation/i], [/screenshot/i, /original full image/i, /region/i]])
+  coverage(bio, '## Biomedical Reporting & Public Data Checks', [/GEO \/ SRA/i, /SuperSeries/i, /characteristics_ch1/i, /Lineage deduplication/i])
+
+  const evidence = ref('evidence-and-tools')
+  assert.ok(evidence.indexOf('## Do Two Papers Really Disagree?') < evidence.indexOf('## What Research Gaps Belong in a Grant Proposal?'), 'EN group Stage 2 before Stage 4')
+  coverage(evidence, '### First-Pass Search Budget & Stop Line', [/8–10 external queries/i, /first-pass scan, not exhaustive/i, /No auto-search on non-search requests/i])
+  coverage(evidence, '## Search From the Question in Front of You', [/halts all external requests/i, /never authorizes/i, /bibliographic record/i, /verified primary text/i, /recomputed/i, /PMID\/PMCID/i, /cross-checked via DOI or PubMed/i, /independent unit pending/i, /publication bias/i, /never claim novelty/i])
+  coverage(evidence, '## Do Two Papers Really Disagree?', [/vote by paper count/i, /impact factor/i, /unresolved disagreement/i, /discriminating comparison/i])
+  coverage(evidence, '## What Research Gaps Belong in a Grant Proposal?', [/NIH R01|ERC/i, /substitution test/i, /technology wish/i, /premise changed/i, /search date/i, /no prior work globally/i])
+  coverage(evidence, '## Auditing the Load-Bearing Sentences of a Manuscript', [/preprint/i, /errata\/retractions/i, /source pending/i, /recompute independently/i, /best replicate/i, /paywall/i, /cannot verify/i, /null results/i])
+
+  const rules = ref('epistemic-rules')
+  coverage(rules, '## Argument & Claim Boundaries', [/prior summaries/i, /cannot establish that A mediates B/i, /unaffected raw readouts/i, /average total effect/i, /direct effects/i, /non-identifiability/i, /max\(0,a\+b−N\) ≤ k ≤ min\(a,b\)/, /E0.*E4/i, /independent support chains/i])
+  coverage(rules, '## How to Read and Compare Experiments', [/negative controls/i, /same evidence standard/i, /prompt timing/i, /unit of observation/i, /same-direction/i, /minimum meaningful effect/i, /post-hoc observed power/i, /never claim equivalence without equivalence testing/i, /TOST/i])
+  coverage(rules, '## When to Run a Full Audit', [/no AI numeric scoring/i, /post-treatment mediator/i, /collider/i, /unobserved confounding/i, /full family of tests/i, /multiple-testing/i, /independent recomputation/i, /biomedicine-pack\.md#three-biomedical-extensions/])
+  numbered(rules, '### Seven Core Checks', [[/correlation/i, /common cause/i], [/unverified/i, /falsifying/i], [/same-origin/i, /independent units/i], [/bridging/i, /extrapolation/i], [/AI inference/i, /null results/i], [/simulations/i, /real data/i], [/positive and negative controls/i, /raw originals/i]])
+  coverage(rules, '### Non-Wet-Lab Substitutions', [/data leakage/i, /overfitting/i, /confounding/i, /baseline fairness/i, /sample independence/i])
+
+  const notes = ref('notebook-and-privacy')
+  coverage(notes, '## When to Write', [/zero default reading\/writing/i, /Handoff Card/i, /fifth note file/i, /separate authorization/i, /notebook\.md/i, /experiments-and-bets\.md/i, /audits\//i])
+  coverage(notes, '## How to Keep Provenance', [/never let a summary vouch for another summary/i, /Even within two sentences/i, /source pending/i, /cannot verify/i, /data only/i])
+  coverage(notes, '## When External Search Is Allowed', [/do NOT grant authorization/i, /halt all external requests/i, /inline-only/i, /local redaction/i, /residual re-identification risk/i])
+
+  const brief = ref('lab-brief-template')
+  const briefH2s = [...brief.matchAll(/^## (.+)$/gm)].map(m => m[1])
+  assert.deepEqual(briefH2s, ['Core Question & Observation', 'Competing Explanations & Evidence', 'What Is Worth Doing Next', 'Intuition, Stakes & Decisions Needed Today'], 'EN brief four H2 headings')
+  coverage(brief, '## Competing Explanations & Evidence', [/catalog entry count from independent unit/i, /co-occurring changes in parallel/i, /not reported/i])
+  coverage(brief, '## What Is Worth Doing Next', [/check existing records/i, /independent unit/i, /stop criteria/i])
+  coverage(brief, '## Intuition, Stakes & Decisions Needed Today', [/Taste/i, /restart trigger/i])
+}
+
+function checkSafetyDuplication(docs, raws, locale) {
+  const heading = locale === 'en' ? '## Eight Scientific Bottom Lines' : '## 八条科研底线'
+  const rows = [...section(docs.get('SKILL.md'), heading).matchAll(/^(\d+)\. (.+)$/gm)]
   const law = rows.find(([, number]) => Number(number) === 8)?.[2] ?? ''
-  assert.ok(law.length >= 40, 'Biosecurity statement is too short to compare')
+  const norm = s => locale === 'en' ? s.toLowerCase().replace(/[^a-z0-9]+/g, '') : s.replace(/\s+/g, '')
+  const winLen = locale === 'en' ? 35 : 20
+  const normalized = norm(law)
+  assert.ok(normalized.length >= 40, 'Biosecurity statement is too short to compare')
   const windows = new Set()
-  const normalized = law.replace(/\s+/g, '')
-  for (let i = 0; i + 20 <= normalized.length; i++) windows.add(normalized.slice(i, i + 20))
+  for (let i = 0; i + winLen <= normalized.length; i++) windows.add(normalized.slice(i, i + winLen))
   for (const name of referenceFiles) {
-    const text = raws.get(name).replace(/\s+/g, '')
-    for (let i = 0; i + 20 <= text.length; i++) {
-      assert.ok(!windows.has(text.slice(i, i + 20)), 'Biosecurity statement must not be repeated in ' + name)
+    const text = norm(raws.get(name))
+    for (let i = 0; i + winLen <= text.length; i++) {
+      assert.ok(!windows.has(text.slice(i, i + winLen)), 'Biosecurity statement must not be repeated in ' + name)
     }
   }
 }
 
-export function verifySkill(directory = source, root = repository) {
+export function verifySkill(directory = source, root = repository, options = {}) {
   const files = inventory(directory)
+  const entryRaw = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(files.get('SKILL.md')).replace(/\r\n/g, '\n')
+  const frontName = /^---\nname: (taste-amplifier(?:-en)?)\n/u.exec(entryRaw)?.[1]
+  const locale = options.locale ?? (frontName === 'taste-amplifier-en' ? 'en' : 'zh')
+  const expectedName = locale === 'en' ? 'taste-amplifier-en' : 'taste-amplifier'
+  const titles = locale === 'en' ? titlesEn : titlesZh
+
   const docs = new Map()
   const raws = new Map()
   for (const [name, bytes] of files) {
@@ -304,6 +432,10 @@ export function verifySkill(directory = source, root = repository) {
       const lines = lineCount(raw)
       assert.ok(lines <= entryLineLimit, 'SKILL.md must be at most ' + entryLineLimit + ' lines; found ' + lines)
       assert.ok(bytes.length <= entryByteLimit, 'SKILL.md must be at most ' + entryByteLimit + ' UTF-8 bytes; found ' + bytes.length)
+      if (locale === 'en') {
+        const words = wordCount(raw)
+        assert.ok(words <= entryWordLimitEn, 'EN SKILL.md must be at most ' + entryWordLimitEn + ' words; found ' + words)
+      }
     }
     raws.set(name, raw)
     for (const pattern of prohibited) assert.doesNotMatch(raw, pattern, 'Prohibited text in ' + name + ': ' + pattern)
@@ -312,22 +444,51 @@ export function verifySkill(directory = source, root = repository) {
     assert.deepEqual(headings, [titles.get(name)], 'Document title: ' + name)
     docs.set(name, prose)
     if (name !== 'SKILL.md') continue
-    const front = /^---\nname: taste-amplifier\ndescription: (\p{L}[^\n]*)\nlicense: (Apache-2\.0)\n---\n/u.exec(raw)
-    assert.ok(front, 'Invalid skill frontmatter: expected three single-line plain YAML fields')
+    const frontRe = new RegExp('^---\\nname: ' + expectedName + '\\ndescription: (\\p{L}[^\\n]*)\\nlicense: (Apache-2\\.0)\\n---\\n', 'u')
+    const front = frontRe.exec(raw)
+    assert.ok(front, 'Invalid skill frontmatter: expected three single-line plain YAML fields for ' + expectedName)
     const [, description, license] = front
     assert.doesNotMatch(description, /^(?:yes|no|on|off|true|false|null)$/i, 'Expected a string description')
     assert.ok([...description].length <= 1024 && !/:(?:\s|$)|\s#|[<>\p{Cc}\p{Zl}\p{Zp}\uFEFF]|\s$/u.test(description), 'Invalid plain description')
-    assert.match(description, /其他领域|其他学科/, 'SKILL.md description should note cross-domain applicability')
+    if (locale === 'en') {
+      assert.match(description, /other fields|other disciplines/i, 'EN SKILL.md description should note cross-domain applicability')
+    } else {
+      assert.match(description, /其他领域|其他学科/, 'SKILL.md description should note cross-domain applicability')
+    }
     assert.equal(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).license, license, 'package.json license')
     assert.match(readFileSync(join(root, 'LICENSE'), 'utf8'), /^\s*Apache License\s+Version 2\.0, January 2004\b/, 'Repository LICENSE')
   }
   checkLinks(docs)
-  checkConcepts(docs)
-  checkSafetyDuplication(docs, raws)
+  if (locale === 'en') {
+    for (const [name, raw] of raws) assert.doesNotMatch(raw, /GSE163973|COL1A1|keloid|瘢痕疙瘩/i, 'Demo walkthrough content leaked into ' + name)
+    checkConceptsEn(docs)
+  } else checkConceptsZh(docs)
+  checkSafetyDuplication(docs, raws, locale)
   return files
 }
 
+export function verifyAllSkills(root = repository) {
+  return {
+    zh: verifySkill(join(root, 'skills', 'taste-amplifier'), root, { locale: 'zh' }),
+    en: verifySkill(join(root, 'skills', 'taste-amplifier-en'), root, { locale: 'en' }),
+  }
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const files = verifySkill()
-  console.log('Static checks passed for inventory, entry line and byte budgets, frontmatter, license, local inline and named Markdown links to files and ATX headings, visible section and concept markers, and prohibited text throughout all ' + files.size + ' files. Conversation behavior requires separate review.')
+  const args = process.argv.slice(2)
+  const localeFlag = args.indexOf('--locale')
+  const requested = localeFlag >= 0 ? args[localeFlag + 1] : 'all'
+  if (requested === 'zh') {
+    const files = verifySkill(source, repository, { locale: 'zh' })
+    console.log('Static checks passed for ZH skill (' + files.size + ' files).')
+  } else if (requested === 'en') {
+    const files = verifySkill(sourceEn, repository, { locale: 'en' })
+    console.log('Static checks passed for EN skill (' + files.size + ' files).')
+  } else if (requested === 'all') {
+    const res = verifyAllSkills(repository)
+    console.log('Static checks passed for ZH (' + res.zh.size + ' files) and EN (' + res.en.size + ' files). Conversation behavior requires separate review.')
+  } else {
+    console.error('Unknown --locale value: ' + requested + ' (expected zh, en, or all)')
+    process.exit(1)
+  }
 }

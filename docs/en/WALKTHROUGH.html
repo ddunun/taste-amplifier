@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Gene Expression Doubled — Which Cells Changed? · Taste Amplifier Walkthrough</title>
+<style>
+:root{--ink:#192f2d;--green:#07594c;--gold:#965221;--muted:#526862;--line:#d3dcd6;--paper:#fafaf7;--ice:#e6f2eb;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,figure,blockquote,ol{margin:0}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+button,.go,.back{cursor:pointer;font:inherit;line-height:1.45;color:var(--green);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
+button:hover,.back:hover{background:var(--ice)}:focus-visible{outline:3px solid #d39839;outline-offset:3px}
+.shell{max-width:1100px;margin:0 auto;padding:0 38px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font:700 23px/1.1 Georgia;color:var(--green);letter-spacing:-.55px}.brand svg{width:32px;height:32px;flex:none}
+.hdr-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hdr-actions a{font-size:14px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+header button{font-size:14px;background:white}
+.intro{display:flex;align-items:center;gap:30px;justify-content:space-between;padding:30px 0}.intro svg{max-width:26%;width:234px;height:auto}
+.eyebrow,.tag{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:1.1px;text-transform:uppercase}
+h1{font:700 clamp(28px,4vw,44px)/1.2 var(--serif);letter-spacing:-.4px;margin:7px 0 10px}.muted,footer{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:232px minmax(0,1fr);gap:30px;align-items:start}
+nav{padding:8px 0;position:sticky;top:16px}nav a{display:grid;grid-template-columns:30px 1fr;gap:1px 6px;border-radius:10px;text-decoration:none;color:var(--ink);padding:12px 14px;margin-bottom:5px;align-items:baseline}
+nav a strong{font-size:15px}nav small{grid-column:2;color:var(--muted);font-size:13px}nav b{font:italic 17px Georgia;color:var(--muted)}nav a:hover{background:#eef1ec}
+nav a[aria-current]{background:var(--green);color:white}nav a[aria-current] small,nav a[aria-current] b{color:#d0e5df}
+article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:27px 34px 28px;min-width:0;box-shadow:0 9px 35px #172a2010}
+article[hidden]{display:none}h2{font:700 clamp(22px,2.8vw,28px)/1.32 var(--serif);margin:7px 0 17px}h3{font-size:17px;line-height:1.45;margin-top:21px;margin-bottom:7px}p+p{margin-top:10px}
+blockquote{font-size:16px;padding:10px 16px;border-left:3px solid #b57242;background:#fcf6ee;margin:14px 0 19px}
+.frame{padding:15px 18px;margin:18px 0;background:var(--ice);border-radius:9px}.frame strong{color:var(--green)}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;margin:12px 0;line-height:1.55}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--green);background:#f1f5f1}td:first-child{font-weight:600}td:first-child,th:first-child{width:44%}
+.foot{border-top:1px solid var(--line);margin-top:21px;padding-top:16px;font-size:15px}.foot b{color:var(--green)}
+.guide{margin-top:20px;border-top:1px solid var(--line);padding-top:2px}.guide h3{font-size:20px;font-family:var(--serif);color:var(--green)}
+.guide blockquote{margin-bottom:14px}
+.picks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.picks>*{flex:1 1 auto;font-size:15px}
+.picks .go,.picks button{background:white;color:var(--green);border-color:#6d9789}.picks .go:hover,.picks button:hover{background:var(--ice)}
+.picks button[aria-pressed=true]{background:var(--green);color:white}#reply:not(:empty){margin-top:14px;border-left:3px solid var(--green);padding:4px 0 4px 13px}
+.move{margin-top:19px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}.move .go{margin-left:auto}
+.go{background:var(--green);color:white;border-color:var(--green)}.go:hover{background:#103f38}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin:30px 0 20px;padding-top:16px;font-size:13px}
+code{overflow-wrap:anywhere}.tag{color:var(--green)}#status{font-size:14px;color:var(--green);text-align:right}#status:not(:empty){padding-top:7px}article:focus{outline:none}.col{min-width:0}
+@media(max-width:810px){.shell{padding:0 19px}.grid{grid-template-columns:1fr;gap:14px}nav{position:static;display:flex;gap:5px;flex-wrap:wrap;padding:0}nav a{display:inline-flex;margin:0;padding:8px 10px;border:1px solid var(--line);gap:6px}nav a strong{font-size:14px}nav small{display:none}nav b{font-size:14px}.intro{padding:20px 0 16px}article{padding:19px 20px}}
+@media(max-width:540px){.brand{font-size:18px;gap:5px}.brand svg{width:24px}.shell{padding:0 12px}header{padding:14px 0;gap:5px}header button{font-size:12px;padding:8px 7px}.intro svg{display:none}h1{font-size:27px}.intro p{font-size:13px}.grid{gap:12px}article{padding:16px}nav a{padding:6px 8px}nav a strong{font-size:13px}td,th{font-size:13px;padding:9px 4px}.move a,.move button{font-size:14px;padding:9px 10px}.move{gap:6px}.foot{font-size:14px}}
+@media print{.guide,.move,nav,header button,.hdr-actions,#status,.intro svg{display:none}.shell{max-width:none;padding:0}.grid{display:block}article[hidden],article{display:block!important;padding:14px 0;box-shadow:none;border:none;break-before:page}article:first-child{break-before:auto}a{color:#134940}}
+.slider{display:grid;gap:6px;margin:.8em 0}.slider input{width:100%;accent-color:#07594c}#mean{font-size:1.25em;color:#07594c;font-weight:700}.picks button{white-space:normal}td{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25L15 15L25 7M15 15L26 25" stroke="#07594c" fill="none" stroke-width="2.2"/><g fill="#07594c"><circle cx="5" cy="25" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="26" cy="25" r="4"/></g><circle cx="25" cy="7" r="4" fill="#b57242"/></svg>Taste Amplifier</div><div class="hdr-actions"><a href="../v1.6/WALKTHROUGH.html">中文版</a><button type="button" id="download">Export Report ↓</button></div></header>
+<div role="status" id="status"></div>
+<div class="intro">
+<div><div class="eyebrow">Biomedical Research Example / Skin Scarring</div>
+<h1>Gene expression doubled — which cells changed?</h1>
+<p class="muted">A fictional lab meeting. In Step 2 you pick which branch to explore; in Step 3 you adjust the numbers yourself. Papers and datasets are real links; all example numbers are simulated.</p></div>
+<svg viewBox="0 0 240 116" aria-hidden="true"><g transform="translate(18 28) rotate(-15)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(40 28) rotate(20)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(62 28) rotate(-15)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(84 28) rotate(20)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(106 28) rotate(-15)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(128 28) rotate(20)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(150 28) rotate(-15)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(172 28) rotate(20)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(194 28) rotate(-15)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(216 28) rotate(20)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(18 86) rotate(-15)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(40 86) rotate(20)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(62 86) rotate(-15)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(84 86) rotate(20)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(106 86) rotate(-15)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(128 86) rotate(20)"><ellipse rx="9" ry="18" fill="#ae6036" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#ae6036"/></g><g transform="translate(150 86) rotate(-15)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(172 86) rotate(20)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(194 86) rotate(-15)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g><g transform="translate(216 86) rotate(20)"><ellipse rx="9" ry="18" fill="#237362" opacity=".16"/><ellipse rx="4.5" ry="7" fill="#237362"/></g></svg>
+</div>
+<main class="grid">
+<nav aria-label="Walkthrough stages">
+<a href="#s1"><b>01</b><strong>Read the Plot</strong><small>Check what was averaged</small></a>
+<a href="#s2"><b>02</b><strong>Check Literature</strong><small>Match papers &amp; datasets</small></a>
+<a href="#s3"><b>03</b><strong>Shift Perspective</strong><small>Adjust mix, recompute mean</small></a>
+<a href="#s4"><b>04</b><strong>Compare Claims</strong><small>What separates the two</small></a>
+<a href="#s5"><b>05</b><strong>Lab Handoff</strong><small>Export report or 2-line card</small></a>
+</nav>
+<div class="col">
+<article id="s1" tabindex="-1">
+<div class="tag">Stage 1 / 5 · Start From the Readout</div>
+<h2>The bar doubled — are individual cells actually more active?</h2>
+<blockquote>“I pooled fibroblasts from two skin cohorts. Mean COL1A1 RNA signal is 2 in normal scar and 4 in keloid. Check the literature first, and let me guess the mechanism myself.”</blockquote>
+<p><a href="https://www.ncbi.nlm.nih.gov/gene/1277">COL1A1</a> encodes a chain of type I collagen. This figure measures RNA signal only; collagen protein abundance and actual tissue deposition are <em>not reported</em>.</p>
+<div class="frame"><strong>Check the denominator</strong><p>Each cell counts once. The reported bar is the mean across all pooled fibroblasts. Even when both groups contain the same total number of cells, the share of each cell subtype can differ.</p></div>
+<p class="foot">Next, see how published work splits these fibroblasts into subtypes.</p>
+<div class="move"><a class="go" href="#s2">Check papers &amp; data →</a></div>
+</article>
+<article id="s2" tabindex="-1">
+<div class="tag">Stage 2 / 5 · Align Subjects &amp; Data Sources</div>
+<h2>Does the published grouping match this figure?</h2>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/34140509/">Deng et al., 2021</a> compared dermis from keloid and normal scar. The abstract describes four fibroblast subtypes, with mesenchymal fibroblasts making up a larger share in keloid.</p>
+<p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163973">GEO record GSE163973</a> lists 3 samples per group. Total cell count is <em>not</em> the independent donor count. This walkthrough checked the abstract and data dictionary only—the expression matrix was not recomputed.</p>
+<div class="frame"><strong>Back to the example</strong><p>To make hand calculation easy, assume independent markers split fibroblasts into Type A and Type B. Both subtypes are fictional and do not map one-to-one onto the four published subtypes.</p><p>In normal scar, Type A is 20% of cells (mean 6) and Type B is 80% (mean 1). In keloid, only the pooled mean of 4 is known.</p></div>
+<aside class="guide" aria-labelledby="guide-title">
+<h3 id="guide-title">Where do you want to go next?</h3>
+<blockquote>“I keep looking for which regulatory switch turned up. Maybe something else explains the same bar.”</blockquote>
+<p>Try a Perspective Jump? Borrowing age-standardization logic from epidemiology, recompute both groups under the exact same subtype mix and see how much of the gap remains.</p>
+<div class="picks"><a class="go" href="#s3">Yes, try a Jump →</a>
+<button id="stay" type="button" aria-pressed="false" aria-controls="reply">Stay on expression first</button>
+<button id="pause" type="button" aria-pressed="false" aria-controls="reply">Let me guess first</button></div>
+<div id="reply" role="status" aria-live="polite" aria-atomic="true"></div></aside>
+<div class="move"><a class="back" href="#s1">← Previous</a></div>
+</article>
+<article id="s3" tabindex="-1">
+<div class="tag">Stage 3 / 5 · Structure Mapping &amp; Simulation</div>
+<h2>Can changing proportions alone turn 2 into 4?</h2>
+<p>Assume equal cell weights and a linear signal scale. Type B stays fixed at 1. Drag Type A share to 60%, then reset it to 20% and adjust only Type A mean.</p>
+<div class="frame"><strong>Pooled mean = (Type A share × Type A mean) + (Type B share × Type B mean)</strong>
+<label class="slider" for="share"><span>Type A share　<b id="ratio"></b></span><input id="share" type="range" min="0" max="100" step="5" value="20"></label>
+<label class="slider" for="level"><span>Type A mean　<b id="value"></b></span><input id="level" type="range" min="1" max="21" step="1" value="6"></label>
+<p id="calc" aria-live="polite"></p><output for="share level" id="mean"></output>
+<div class="picks"><button id="original" type="button">Baseline (normal scar)</button><button id="mix" type="button">Mix shift only</button><button id="within" type="button">Within-type shift only</button></div></div>
+<p>Now try 30% Type A at mean 11. Both shift together—and the pooled mean is still 4.</p>
+<p class="foot"><b>Next</b> — You can move forward with no new data. I can write down the competing predictions now and check them once per-sample subtype counts arrive.</p>
+<div class="move"><a class="back" href="#s2">← Previous</a><a class="go" href="#s4">See three predictions →</a></div>
+</article>
+<article id="s4" tabindex="-1">
+<div class="tag">Stage 4 / 5 · Compare Competing Explanations</div>
+<h2>Once standardized to the same mix, does the gap survive?</h2>
+<p>Recompute all three scenarios using 20% Type A and 80% Type B. The baseline mean is 2.</p>
+<table><thead><tr><th>Scenario</th><th>Pooled mean</th><th>Standardized mean</th></tr></thead><tbody>
+<tr><td>Mix shift only (60% Type A, mean 6)</td><td>4</td><td>2</td></tr>
+<tr><td>Within-type shift only (20% Type A, mean 16)</td><td>4</td><td>4</td></tr>
+<tr><td>Both shift (30% Type A, mean 11)</td><td>4</td><td>3</td></tr>
+</tbody></table>
+<h3>What separates arithmetic from causality?</h3>
+<p>On <a href="https://arxiv.org/abs/1801.04016">Pearl's causal ladder</a>, the plot gives only an observed group difference. Actively altering composition may also shift cell–cell interactions and per-cell expression. Asking what the <em>same</em> biopsy would have shown under a different past mix requires extra unit-level assumptions. The table above demonstrates accounting arithmetic only.</p>
+<p>With real data, confirm subtype definitions are identical across groups, list per-sample shares and within-type means, and track which samples share donors so thousands of cells never masquerade as independent subjects.</p>
+<div class="move"><a class="back" href="#s3">← Adjust sliders</a><a class="go" href="#s5">Prepare lab handoff →</a></div>
+</article>
+<article id="s5" tabindex="-1">
+<div class="tag">Stage 5 / 5 · Lab Meeting Handoff</div>
+<h2>How far can the figure caption go today?</h2>
+<blockquote>“In these simulated cohorts, pooled fibroblast COL1A1 RNA signal in keloid is twice that of normal scar.”</blockquote>
+<p>Remove <em>“each cell produced more collagen”</em> for now. Neither per-subtype readouts nor collagen protein measurements are available.</p>
+<div class="frame"><strong>Two-sentence handoff for next week</strong><p id="relayText">In this simulated case using a single fibroblast as the recording unit, pooled COL1A1 RNA signal is 4 in keloid and 2 in normal scar, while collagen deposition is not directly observed. The example researcher wants to separate cell-mix shifts from within-subtype expression changes, and per-sample subtype proportions and within-type means are not yet verified.</p><button type="button" id="relay">Download 2-sentence card ↓</button></div>
+<p class="foot">The exported report includes all five stages, current slider settings, and links. Nothing is uploaded or saved automatically.</p>
+<div class="move"><a class="back" href="#s4">← Previous</a><button type="button" class="go" id="save">Download full report ↓</button></div>
+</article>
+</div>
+</main>
+<footer><span>Taste Amplifier · v1.7.0-rc.1 · 2026-12-29</span><span>Readable offline. Clicking external paper or dataset links connects to the web.</span></footer>
+</div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const sections=Array.from(document.querySelectorAll('article'))
+const nav=Array.from(document.querySelectorAll('nav a'))
+const sources=Array.from(document.querySelectorAll('article a[href^="https://"]'))
+sources.forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
+function weighted(p,x){return (p*x+100-p)/100}
+function draw(){
+ const p=Number($('share').value),x=Number($('level').value)
+ $('ratio').textContent=p+'%'
+ $('value').textContent=x
+ $('calc').textContent='Current calc: '+p+'% × '+x+' + '+(100-p)+'% × 1 = '+weighted(p,x).toFixed(2)
+ $('mean').textContent=(weighted(p,x)/2).toFixed(2)+'× baseline mean'
+}
+for(const id of ['share','level'])$(id).addEventListener('input',draw)
+for(const [id,p,x] of [['original',20,6],['mix',60,6],['within',20,16]])$(id).addEventListener('click',()=>{$('share').value=p;$('level').value=x;draw()})
+draw()
+const answers={
+ stay:'Compare matched subtypes first: list each sample\'s mean signal within Type A, then repeat for Type B. With only pooled means, both within-type differences remain unknown.',
+ pause:'Known values left for your guess: pooled means are 2 and 4; normal scar has 20% Type A (mean 6) and 80% Type B (mean 1). Stopping here so you can think first.'
+}
+function choose(id){
+ for(const key of Object.keys(answers))$(key).setAttribute('aria-pressed',String(id===key))
+ $('reply').textContent=answers[id]||''
+}
+for(const id of Object.keys(answers))$(id).addEventListener('click',()=>choose(id))
+function show(scroll){
+ const page=sections.find(el=>'#'+el.id===location.hash)||sections[0]
+ if(page.id!=='s2')choose(null)
+ for(const el of sections)el.hidden=el!==page
+ for(const a of nav){if(a.hash==='#'+page.id)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')}
+ if(scroll){page.focus({preventScroll:true});document.querySelector('main').scrollIntoView({block:'start',behavior:'instant'})}
+}
+window.addEventListener('hashchange',()=>show(true))
+show(Boolean(location.hash))
+function report(){
+ const output=['# Gene expression doubled — which cells changed?','Taste Amplifier 1.7.0-rc.1 · Biomedical discussion example · Simulated data','Calculations below illustrate pooled-mean arithmetic only.']
+ for(const s of sections){
+   output.push('## '+s.querySelector('.tag').textContent+' — '+s.querySelector('h2').textContent)
+   const content=s.cloneNode(true)
+   content.querySelectorAll('a[href^="https://"]').forEach(a=>{a.textContent='['+a.textContent+']('+a.href+')'})
+   for(const el of content.querySelectorAll('blockquote,h3,p,table,.frame>strong')){
+     if(el.closest('.move, .guide'))continue
+     if(el.tagName==='TABLE'){for(const row of el.querySelectorAll('tbody tr'))output.push('- '+Array.from(row.cells,c=>c.textContent).join(' | '));continue}
+     if(el.classList.contains('foot'))continue
+     const leader=el.tagName==='H3'||el.matches('.frame>strong')?'### ':el.tagName==='BLOCKQUOTE'?'> ':''
+     output.push(leader+el.textContent.trim())
+   }
+ }
+ output.push('## Next Prompt','List per-sample subtype proportions and within-type means first, checking for repeated donors. Where fields are unavailable, note which explanation remains unresolvable.')
+ return output.join('\n\n')+'\n'
+}
+function saveMarkdown(text,filename,label){
+ const href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}))
+ const a=document.createElement('a');a.download=filename;a.href=href;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(href),2000)
+ $('status').textContent='Requested browser download for '+label+'.'
+}
+function download(){saveMarkdown(report(),'taste-scar-en.md','demo report')}
+$('relay').addEventListener('click',()=>saveMarkdown($('relayText').textContent.trim()+'\n','taste-scar-relay-en.md','2-sentence handoff card'))
+$('save').addEventListener('click',download)
+$('download').addEventListener('click',download)
+</script>
+</body></html>

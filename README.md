@@ -2,7 +2,7 @@
 
 **生物医学科研中的选题、假说与因果推理**　·　中文 Skill　·　1.7.0-rc.1 试用版
 
-[在线试玩](https://ddunun.github.io/taste-amplifier/v1.6/WALKTHROUGH.html) · [下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.7.0-rc.1/taste-amplifier-1.7.0-rc.1.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
+[在线试玩](https://ddunun.github.io/taste-amplifier/v1.6/WALKTHROUGH.html) · [English README](README.en.md) · [English Walkthrough](https://ddunun.github.io/taste-amplifier/en/WALKTHROUGH.html) · [下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.7.0-rc.1/taste-amplifier-1.7.0-rc.1.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
 
 组会上，一张图显示瘢痕疙瘩样本里某个基因的平均表达量比普通瘢痕高了一倍。有人提议去找调控这个基因的机制。坐在后排的同学问了一句，**“把同一类细胞放在一起比，差别还在吗？”**
 

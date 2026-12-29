@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "verify:skill": "node scripts/verify-agent-skill.mjs",
-    "test:skill": "node --test scripts/verify-agent-skill.test.mjs scripts/sync-agent-skill.test.mjs scripts/release.test.mjs",
+    "test:skill": "node --test scripts/verify-agent-skill.test.mjs scripts/verify-agent-skill-en.test.mjs scripts/sync-agent-skill.test.mjs scripts/release.test.mjs",
     "sync:skill": "node scripts/sync-agent-skill.mjs",
     "sync:skill:dry": "node scripts/sync-agent-skill.mjs --dry-run"
   }
