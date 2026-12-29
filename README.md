@@ -1,8 +1,8 @@
 # Taste Amplifier
 
-**生物医学科研中的选题、假说与因果推理**　·　中文 Skill　·　1.6.0-rc.5 试用版
+**生物医学科研中的选题、假说与因果推理**　·　中文 Skill　·　1.7.0-rc.1 试用版
 
-[在线试玩](https://ddunun.github.io/taste-amplifier/v1.6/WALKTHROUGH.html) · [下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
+[在线试玩](https://ddunun.github.io/taste-amplifier/v1.6/WALKTHROUGH.html) · [下载安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.7.0-rc.1/taste-amplifier-1.7.0-rc.1.zip) · [安装说明](#start) · [如何使用](#loop) · [理论与文献](#theory) · [反馈](https://github.com/ddunun/taste-amplifier/issues/new/choose)
 
 组会上，一张图显示瘢痕疙瘩样本里某个基因的平均表达量比普通瘢痕高了一倍。有人提议去找调控这个基因的机制。坐在后排的同学问了一句，**“把同一类细胞放在一起比，差别还在吗？”**
 
@@ -63,7 +63,7 @@ npx skills add ddunun/taste-amplifier -g
 
 ### 2. 手动下载与复制
 
-[精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.6.0-rc.5/taste-amplifier-1.6.0-rc.5.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
+[精简安装包](https://github.com/ddunun/taste-amplifier/releases/download/v1.7.0-rc.1/taste-amplifier-1.7.0-rc.1.zip)里有一个 `taste-amplifier` 文件夹和许可证。复制整个文件夹，保留里面的 `SKILL.md` 和 `references`。如果下载的是完整项目，请到 `skills` 下面找同名文件夹。
 
 以 [Codex 的个人技能目录](https://developers.openai.com/codex/skills/) 为例。
 
@@ -157,12 +157,16 @@ npx skills add ddunun/taste-amplifier -g
 
 ## 文件说明
 
-- [SKILL.md](skills/taste-amplifier/SKILL.md)　助手从这里开始，决定这轮该查资料、讨论假说，还是直接回答。
-- [taste-loop.md](skills/taste-amplifier/references/taste-loop.md)　课题讨论的具体走法，包括何时提议换个角度，何时把问题留给你。
-- [evidence-and-tools.md](skills/taste-amplifier/references/evidence-and-tools.md)　怎么从一句结论追到原文、图表和公开数据。
-- [epistemic-rules.md](skills/taste-amplifier/references/epistemic-rules.md)　准备立项或投稿时，用来检查哪些结论超出了证据。
-- [lab-brief-template.md](skills/taste-amplifier/references/lab-brief-template.md)　组会简报的四个栏目，附一份虚构例子。
-- [notebook-and-privacy.md](skills/taste-amplifier/references/notebook-and-privacy.md)　什么时候可以读取材料、保存笔记，怎样把讨论带到下一次。
+运行目录共 8 份文件（瘦身后的通用核心 + 按需加载的扩展参考）：
+
+- [SKILL.md](skills/taste-amplifier/SKILL.md)　精简主入口，决定这轮直接回答、查资料、画模型还是邀请换视角。
+- [taste-loop.md](skills/taste-amplifier/references/taste-loop.md)　五步课题讨论的具体走法，含因果推演、分叉/回退与 Jump。
+- [evidence-and-tools.md](skills/taste-amplifier/references/evidence-and-tools.md)　检索预算、从结论追到原文/公开数据，以及矛盾核查与逐句核稿。
+- [epistemic-rules.md](skills/taste-amplifier/references/epistemic-rules.md)　主张边界、同向幅度比较与立项/投稿前的正式审查。
+- [notebook-and-privacy.md](skills/taste-amplifier/references/notebook-and-privacy.md)　何时读取/保存笔记、离线与涉密边界及接力卡。
+- [lab-brief-template.md](skills/taste-amplifier/references/lab-brief-template.md)　组会一页纸四个固定栏目与示例。
+- [practice-and-review.md](skills/taste-amplifier/references/practice-and-review.md)　自愿练习（渐进撤提示与立即退出）及条件性选题复盘，仅在明确要求时读取。
+- [biomedicine-pack.md](skills/taste-amplifier/references/biomedicine-pack.md)　生物医学领域扩展（静默透镜、重复与脱靶审查及 GEO/SRA 口径），非生物医学课题不加载。
 
 [课题记录模板](docs/pilot/RELAY.md)可以自己留用。研究材料的保密要求由你所在的机构和所用工具决定。请勿向未经授权的服务上传病历、身份信息或未发表数据。本项目供科研讨论使用，不能用于个人诊断或治疗决策。
 

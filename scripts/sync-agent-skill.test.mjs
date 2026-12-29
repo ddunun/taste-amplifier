@@ -263,7 +263,7 @@ function assertNoTransactionArtifacts(target) {
 
 function assertExactSourceDigests(target, sourceFiles) {
   const verified = verifySkill(target)
-  assert.equal(verified.size, 6)
+  assert.equal(verified.size, 8)
   assert.equal(verified.size, sourceFiles.size)
   for (const [name, expected] of sourceFiles) {
     assert.equal(sha256(verified.get(name)), sha256(expected), 'SHA-256 mismatch for ' + name)
